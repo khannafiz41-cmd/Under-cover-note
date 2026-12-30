@@ -1,1706 +1,633 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Undercover Notes — Local</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-:root {
-  --bg: #0f1020;
-  --card: #1b1d35;
-  --card2: #252846;
-  --text: #f5f6ff;
-  --muted: #aeb2d0;
-  --primary: #7c5cff;
-  --primary2: #6847e8;
-  --danger: #ff5d73;
-  --success: #42d392;
-  --warning: #ffbd59;
-  --border: rgba(255,255,255,.1);
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top, #242754 0%, var(--bg) 45%);
-  color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.app {
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 18px;
-}
-
-.screen {
-  display: none;
-  min-height: calc(100vh - 36px);
-  align-items: center;
-  justify-content: center;
-}
-
-.screen.active {
-  display: flex;
-}
-
-.panel {
-  width: 100%;
-  background: rgba(27,29,53,.96);
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  padding: 24px;
-  box-shadow: 0 20px 70px rgba(0,0,0,.3);
-}
-
-.logo {
-  text-align: center;
-  font-size: 48px;
-  margin-bottom: 8px;
-}
-
-h1 {
-  margin: 0 0 8px;
-  text-align: center;
-  font-size: 30px;
-}
-
-h2 {
-  margin-top: 0;
-  font-size: 25px;
-}
-
-.subtitle {
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.5;
-  margin-bottom: 25px;
-}
-
-.section {
-  margin-top: 22px;
-}
-
-label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-input,
-select {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: #121426;
-  color: var(--text);
-  padding: 14px;
-  outline: none;
-}
-
-input:focus,
-select:focus {
-  border-color: var(--primary);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-button {
-  width: 100%;
-  border: 0;
-  border-radius: 16px;
-  padding: 15px 18px;
-  font-weight: 800;
-  color: white;
-  background: var(--primary);
-  margin-top: 12px;
-  transition: transform .12s, opacity .12s;
-}
-
-button:active {
-  transform: scale(.98);
-}
-
-button.secondary {
-  background: var(--card2);
-}
-
-button.danger {
-  background: var(--danger);
-}
-
-button.success {
-  background: var(--success);
-  color: #07140e;
-}
-
-button.warning {
-  background: var(--warning);
-  color: #241500;
-}
-
-.back {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-
-.difficulty-list {
-  display: grid;
-  gap: 10px;
-}
-
-.difficulty {
-  position: relative;
-}
-
-.difficulty input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.difficulty label {
-  margin: 0;
-  padding: 15px;
-  border: 1px solid var(--border);
-  background: #121426;
-  border-radius: 16px;
-  cursor: pointer;
-}
-
-.difficulty input:checked + label {
-  border-color: var(--primary);
-  background: rgba(124,92,255,.16);
-}
-
-.difficulty-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.difficulty-title strong {
-  font-size: 17px;
-}
-
-.difficulty-description {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 5px;
-  font-weight: 500;
-}
-
-.player-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.player-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.player-number {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 50%;
-  background: var(--card2);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-}
-
-.player-row input {
-  flex: 1;
-}
-
-.info {
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: rgba(124,92,255,.1);
-  color: var(--muted);
-  line-height: 1.45;
-  margin-top: 14px;
-}
-
-.pass-card {
-  text-align: center;
-}
-
-.pass-icon {
-  font-size: 65px;
-  margin-bottom: 12px;
-}
-
-.pass-name {
-  font-size: 29px;
-  font-weight: 900;
-  margin: 10px 0;
-}
-
-.secret-card {
-  text-align: center;
-}
-
-.secret-box {
-  margin: 25px 0;
-  padding: 30px 20px;
-  background: linear-gradient(145deg, #292d52, #17192d);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 24px;
-}
-
-.secret-number {
-  font-size: 82px;
-  line-height: 1;
-  font-weight: 950;
-  letter-spacing: -4px;
-  margin: 15px 0;
-}
-
-.secret-warning {
-  color: var(--warning);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.hidden-secret {
-  filter: blur(18px);
-  user-select: none;
-}
-
-.timer {
-  text-align: center;
-  font-size: 64px;
-  font-weight: 900;
-  margin: 25px 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.timer.warning {
-  color: var(--warning);
-}
-
-.timer.danger {
-  color: var(--danger);
-}
-
-.discussion-box {
-  text-align: center;
-}
-
-.vote-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.vote-button {
-  background: var(--card2);
-  text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.vote-button.selected {
-  background: var(--primary);
-}
-
-.vote-number {
-  opacity: .7;
-  font-size: 13px;
-}
-
-.result {
-  text-align: center;
-}
-
-.result-icon {
-  font-size: 70px;
-}
-
-.result-title {
-  font-size: 30px;
-  font-weight: 950;
-  margin: 10px 0;
-}
-
-.result-subtitle {
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.players-result {
-  margin-top: 20px;
-  display: grid;
-  gap: 8px;
-}
-
-.result-player {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: var(--card2);
-  border-radius: 13px;
-}
-
-.alive {
-  color: var(--success);
-}
-
-.dead {
-  color: var(--danger);
-  text-decoration: line-through;
-}
-
-.small {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.badge {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.08);
-  font-size: 12px;
-  margin-left: 5px;
-}
-
-@media (max-width: 480px) {
-  .app {
-    padding: 10px;
-  }
-
-  .panel {
-    padding: 19px;
-    border-radius: 22px;
-  }
-
-  h1 {
-    font-size: 27px;
-  }
-
-  .secret-number {
-    font-size: 72px;
-  }
-
-  .timer {
-    font-size: 54px;
-  }
-}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0f1020;--card:#1b1d35;--card2:#252846;--text:#f5f6ff;--muted:#aeb2d0;--primary:#7c5cff;--danger:#ff5d73;--success:#42d392;--warning:#ffbd59;--border:rgba(255,255,255,.1)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#242754 0%,var(--bg) 45%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;width:100%;border:0;border-radius:16px;padding:15px 18px;font-weight:800;color:white;background:var(--primary);margin-top:12px;transition:transform .12s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:var(--card2)}
+button.success{background:var(--success);color:#07140e}
+button.back{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.app{width:100%;max-width:650px;margin:0 auto;padding:18px}
+.screen{display:none;min-height:calc(100vh - 36px);align-items:center;justify-content:center}
+.screen.active{display:flex}
+.panel{width:100%;background:rgba(27,29,53,.96);border:1px solid var(--border);border-radius:28px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.3)}
+.logo,.pass-icon,.result-icon{text-align:center;font-size:60px;margin-bottom:12px}
+h1{text-align:center;font-size:30px;margin:0 0 8px}
+h2{margin-top:0;font-size:25px}
+.subtitle{color:var(--muted);text-align:center;line-height:1.5;margin-bottom:25px}
+.section{margin-top:22px}
+label{display:block;font-weight:700;margin-bottom:8px}
+input,select{width:100%;border:1px solid var(--border);border-radius:15px;background:#121426;color:var(--text);padding:14px;outline:none}
+input:focus,select:focus{border-color:var(--primary)}
+.info{padding:13px 15px;border-radius:14px;background:rgba(124,92,255,.1);color:var(--muted);line-height:1.45;margin-top:14px}
+.difficulty-list{display:grid;gap:10px}
+.difficulty input{position:absolute;opacity:0;pointer-events:none}
+.difficulty label{margin:0;padding:15px;border:1px solid var(--border);background:#121426;border-radius:16px;cursor:pointer}
+.difficulty input:checked+label{border-color:var(--primary);background:rgba(124,92,255,.16)}
+.difficulty-title{display:flex;justify-content:space-between;align-items:center}
+.difficulty-description{color:var(--muted);font-size:13px;margin-top:5px;font-weight:500}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}
+.player-list,.vote-list,.players-result{display:grid;gap:10px;margin-top:12px}
+.player-row{display:flex;align-items:center;gap:10px}
+.player-number{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800}
+.player-row input{flex:1}
+.pass-card,.secret-card,.discussion-box,.result{text-align:center}
+.pass-name{font-size:29px;font-weight:900;margin:10px 0}
+.secret-box{margin:25px 0;padding:30px 20px;background:linear-gradient(145deg,#292d52,#17192d);border:1px solid rgba(255,255,255,.12);border-radius:24px}
+.secret-number{font-size:82px;line-height:1;font-weight:950;letter-spacing:-4px;margin:15px 0}
+.secret-warning{color:var(--warning);font-size:14px;font-weight:700}
+.hidden-secret{filter:blur(18px);user-select:none}
+.small{font-size:13px;color:var(--muted)}
+.timer{text-align:center;font-size:64px;font-weight:900;margin:20px 0;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--warning)}.timer.danger{color:var(--danger)}
+.theme-card{padding:18px;border:1px solid rgba(124,92,255,.35);background:rgba(124,92,255,.12);border-radius:18px;margin:18px 0}
+.theme-label{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#c5b9ff;font-weight:800}
+.theme-name{font-size:25px;font-weight:900;margin:7px 0}
+.prompt-text{font-size:17px;line-height:1.5}
+.vote-button{background:var(--card2);text-align:left;display:flex;align-items:center;justify-content:space-between}
+.vote-button.selected{background:var(--primary)}
+.result-title{font-size:29px;font-weight:950;margin:10px 0}
+.result-subtitle{color:var(--muted);line-height:1.5}
+.result-player{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card2);border-radius:13px}
+.alive{color:var(--success)}.dead{color:var(--danger);text-decoration:line-through}
+.toggle-row{display:flex;align-items:center;gap:12px;padding:14px;background:#121426;border:1px solid var(--border);border-radius:15px}
+.toggle-row input{width:22px;height:22px;accent-color:var(--primary)}
+.toggle-row label{margin:0;flex:1}
+@media(max-width:480px){.app{padding:10px}.panel{padding:19px;border-radius:22px}h1{font-size:27px}.secret-number{font-size:72px}.timer{font-size:54px}}
 </style>
 </head>
-
 <body>
-
 <div class="app">
 
-  <!-- ACCUEIL -->
-  <section id="homeScreen" class="screen active">
-    <div class="panel">
-      <div class="logo">🕵️</div>
-      <h1>Undercover Notes</h1>
-      <p class="subtitle">
-        Mode local<br>
-        Un seul téléphone, plusieurs joueurs.
-      </p>
-
-      <button onclick="showScreen('setupScreen')">
-        🎮 Nouvelle partie
-      </button>
-
-      <button class="back" onclick="goBack()">
-        ← Retour
-      </button>
-    </div>
-  </section>
-
-
-  <!-- CONFIGURATION -->
-  <section id="setupScreen" class="screen">
-    <div class="panel">
-      <h2>⚙️ Configuration</h2>
-
-      <div class="section">
-        <label for="playerCount">Nombre de joueurs</label>
-        <select id="playerCount" onchange="updatePlayerInputs()">
-          <option value="3">3 joueurs</option>
-          <option value="4">4 joueurs</option>
-          <option value="5" selected>5 joueurs</option>
-          <option value="6">6 joueurs</option>
-          <option value="7">7 joueurs</option>
-          <option value="8">8 joueurs</option>
-          <option value="9">9 joueurs</option>
-          <option value="10">10 joueurs</option>
-        </select>
-      </div>
-
-      <div class="section">
-        <label for="undercoverCount">Nombre d'Undercover</label>
-        <select id="undercoverCount">
-          <option value="1">1 Undercover</option>
-          <option value="2">2 Undercover</option>
-          <option value="3">3 Undercover</option>
-          <option value="4">4 Undercover</option>
-        </select>
-
-        <div class="info">
-          💡 Pour une partie équilibrée, 1 ou 2 Undercover sont généralement
-          adaptés aux petits groupes.
-        </div>
-      </div>
-
-      <div class="section">
-        <label for="discussionTime">Temps de discussion</label>
-        <select id="discussionTime">
-          <option value="1">1 minute</option>
-          <option value="2" selected>2 minutes</option>
-          <option value="3">3 minutes</option>
-          <option value="4">4 minutes</option>
-          <option value="5">5 minutes</option>
-        </select>
-      </div>
-
-      <div class="section">
-        <label>🎯 Difficulté</label>
-
-        <div class="difficulty-list">
-
-          <div class="difficulty">
-            <input
-              type="radio"
-              name="difficulty"
-              id="easy"
-              value="easy"
-              checked
-            >
-            <label for="easy">
-              <div class="difficulty-title">
-                <strong>🟢 Facile</strong>
-                <span class="badge">Très différent</span>
-              </div>
-              <div class="difficulty-description">
-                Les deux notes sont très éloignées. Facile à comprendre.
-              </div>
-            </label>
-          </div>
-
-          <div class="difficulty">
-            <input
-              type="radio"
-              name="difficulty"
-              id="medium"
-              value="medium"
-            >
-            <label for="medium">
-              <div class="difficulty-title">
-                <strong>🟡 Moyen</strong>
-                <span class="badge">Différent</span>
-              </div>
-              <div class="difficulty-description">
-                Les notes sont différentes, mais il faut déjà réfléchir.
-              </div>
-            </label>
-          </div>
-
-          <div class="difficulty">
-            <input
-              type="radio"
-              name="difficulty"
-              id="hard"
-              value="hard"
-            >
-            <label for="hard">
-              <div class="difficulty-title">
-                <strong>🔴 Difficile</strong>
-                <span class="badge">Proche</span>
-              </div>
-              <div class="difficulty-description">
-                Les notes sont très proches. Les discussions deviennent importantes.
-              </div>
-            </label>
-          </div>
-
-          <div class="difficulty">
-            <input
-              type="radio"
-              name="difficulty"
-              id="subtle"
-              value="subtle"
-            >
-            <label for="subtle">
-              <div class="difficulty-title">
-                <strong>🟣 Subtil</strong>
-                <span class="badge">Très proche</span>
-              </div>
-              <div class="difficulty-description">
-                Des notes presque identiques et des paires spécialement choisies.
-              </div>
-            </label>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="section">
-        <label>👥 Noms des joueurs</label>
-        <div id="playerInputs" class="player-list"></div>
-      </div>
-
-      <button onclick="startGame()">
-        🚀 Lancer la partie
-      </button>
-
-      <button class="back" onclick="showScreen('homeScreen')">
-        ← Retour
-      </button>
-    </div>
-  </section>
-
-
-  <!-- PASSAGE DU TELEPHONE -->
-  <section id="passScreen" class="screen">
-    <div class="panel pass-card">
-
-      <div class="pass-icon">📱</div>
-
-      <h2>Passe le téléphone</h2>
-
-      <p class="small">
-        Personne d'autre ne doit regarder l'écran.
-      </p>
-
-      <div class="pass-name" id="passPlayerName"></div>
-
-      <p class="subtitle">
-        Quand cette personne est prête, elle peut regarder sa carte secrète.
-      </p>
-
-      <button onclick="showSecretCard()">
-        👁️ Voir ma carte
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- CARTE SECRETE -->
-  <section id="secretScreen" class="screen">
-    <div class="panel secret-card">
-
-      <h2 id="secretPlayerName"></h2>
-
-      <p class="small">
-        Cette information est uniquement pour toi.
-      </p>
-
-      <div class="secret-box">
-
-        <div class="secret-warning">
-          🔒 NOTE SECRÈTE
-        </div>
-
-        <div id="secretNumber" class="secret-number hidden-secret">
-          ?
-        </div>
-
-        <div class="small">
-          Retient bien cette note.
-        </div>
-
-      </div>
-
-      <button
-        id="revealButton"
-        onclick="revealSecret()"
-      >
-        👁️ Afficher ma note
-      </button>
-
-      <button
-        id="hideButton"
-        class="secondary"
-        style="display:none"
-        onclick="hideSecret()"
-      >
-        🙈 Cacher ma note
-      </button>
-
-      <button
-        id="nextPrivateButton"
-        class="success"
-        style="display:none"
-        onclick="nextPrivatePlayer()"
-      >
-        ✓ J'ai retenu
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- DEBUT DISCUSSION -->
-  <section id="discussionStartScreen" class="screen">
-    <div class="panel discussion-box">
-
-      <div class="pass-icon">🗣️</div>
-
-      <h2>Tout le monde est prêt ?</h2>
-
-      <p class="subtitle">
-        Maintenant, discutez et essayez de trouver qui possède une note différente.
-      </p>
-
-      <div class="info">
-        ⚠️ Ne montrez jamais votre note aux autres joueurs.
-      </div>
-
-      <button onclick="startDiscussion()">
-        🗣️ Commencer la discussion
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- DISCUSSION -->
-  <section id="discussionScreen" class="screen">
-    <div class="panel discussion-box">
-
-      <div class="pass-icon">🗣️</div>
-
-      <h2>Discussion</h2>
-
-      <p class="subtitle">
-        Discutez, comparez vos réponses et essayez de repérer les notes différentes.
-      </p>
-
-      <div id="timer" class="timer">
-        02:00
-      </div>
-
-      <button
-        id="finishDiscussionButton"
-        onclick="startVoting()"
-      >
-        🗳️ Passer au vote
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- VOTE -->
-  <section id="voteScreen" class="screen">
-    <div class="panel">
-
-      <h2 id="voteTitle">🗳️ Vote</h2>
-
-      <p id="voteSubtitle" class="subtitle"></p>
-
-      <div id="voteList" class="vote-list"></div>
-
-      <button
-        id="confirmVoteButton"
-        class="success"
-        onclick="confirmVote()"
-        disabled
-      >
-        ✓ Confirmer le vote
-      </button>
-
-    </div>
-  </section>
-
-
-  <!-- RESULTAT -->
-  <section id="resultScreen" class="screen">
-    <div class="panel result">
-
-      <div id="resultIcon" class="result-icon">🏆</div>
-
-      <div id="resultTitle" class="result-title">
-        Résultat
-      </div>
-
-      <p id="resultSubtitle" class="result-subtitle"></p>
-
-      <div id="playersResult" class="players-result"></div>
-
-      <button onclick="nextRound()">
-        🔄 Manche suivante
-      </button>
-
-      <button class="secondary" onclick="showScreen('homeScreen')">
-        🏠 Menu principal
-      </button>
-
-    </div>
-  </section>
+<section id="homeScreen" class="screen active">
+ <div class="panel">
+  <div class="logo">🕵️</div>
+  <h1>Undercover Notes</h1>
+  <p class="subtitle">Mode local<br>Un seul téléphone, plusieurs joueurs.</p>
+  <button onclick="showScreen('setupScreen')">🎮 Nouvelle partie</button>
+  <button class="back" onclick="goBack()">← Retour</button>
+ </div>
+</section>
+
+<section id="setupScreen" class="screen">
+ <div class="panel">
+  <h2>⚙️ Configuration</h2>
+  <div class="section">
+   <label for="playerCount">Nombre de joueurs</label>
+   <select id="playerCount" onchange="updatePlayerInputs()">
+    <option value="3">3 joueurs</option><option value="4">4 joueurs</option>
+    <option value="5" selected>5 joueurs</option><option value="6">6 joueurs</option>
+    <option value="7">7 joueurs</option><option value="8">8 joueurs</option>
+    <option value="9">9 joueurs</option><option value="10">10 joueurs</option>
+   </select>
+  </div>
+  <div class="section">
+   <label for="undercoverCount">Nombre d'Undercover</label>
+   <select id="undercoverCount">
+    <option value="1">1 Undercover</option><option value="2">2 Undercover</option>
+    <option value="3">3 Undercover</option><option value="4">4 Undercover</option>
+   </select>
+   <div class="info">💡 Pour une partie équilibrée, 1 ou 2 Undercover sont généralement adaptés aux petits groupes.</div>
+  </div>
+  <div class="section">
+   <label for="discussionTime">Temps de discussion</label>
+   <select id="discussionTime">
+    <option value="1">1 minute</option><option value="2" selected>2 minutes</option>
+    <option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option>
+   </select>
+  </div>
+  <div class="section">
+   <label>🎯 Difficulté</label>
+   <div class="difficulty-list">
+    <div class="difficulty"><input type="radio" name="difficulty" id="easy" value="easy" checked><label for="easy"><div class="difficulty-title"><strong>🟢 Facile</strong><span class="badge">Très différent</span></div><div class="difficulty-description">Les deux notes sont très éloignées.</div></label></div>
+    <div class="difficulty"><input type="radio" name="difficulty" id="medium" value="medium"><label for="medium"><div class="difficulty-title"><strong>🟡 Moyen</strong><span class="badge">Différent</span></div><div class="difficulty-description">Les notes sont différentes, mais il faut réfléchir.</div></label></div>
+    <div class="difficulty"><input type="radio" name="difficulty" id="hard" value="hard"><label for="hard"><div class="difficulty-title"><strong>🔴 Difficile</strong><span class="badge">Proche</span></div><div class="difficulty-description">Une seule unité d'écart, sur toute l'échelle.</div></label></div>
+    <div class="difficulty"><input type="radio" name="difficulty" id="subtle" value="subtle"><label for="subtle"><div class="difficulty-title"><strong>🟣 Subtil</strong><span class="badge">Très proche</span></div><div class="difficulty-description">Une seule unité d'écart, avec des notes plutôt centrales.</div></label></div>
+   </div>
+  </div>
+
+  <div class="section">
+   <label>🎲 Mode D — Thèmes et questions</label>
+   <div class="toggle-row">
+    <input type="checkbox" id="modeD" checked>
+    <label for="modeD">Activer le mode D</label>
+   </div>
+   <div class="info">À chaque manche, un thème et une question sont choisis au hasard et affichés pendant la discussion.</div>
+   <div class="section">
+    <label for="themePool">Banque de thèmes</label>
+    <select id="themePool">
+     <option value="all" selected>Mélange classique + déjanté</option>
+     <option value="classic">Thèmes classiques uniquement</option>
+     <option value="crazy">Thèmes déjantés uniquement</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="section">
+   <label>👥 Noms des joueurs</label>
+   <div id="playerInputs" class="player-list"></div>
+  </div>
+  <button onclick="startGame()">🚀 Lancer la partie</button>
+  <button class="back" onclick="showScreen('homeScreen')">← Retour</button>
+ </div>
+</section>
+
+<section id="passScreen" class="screen">
+ <div class="panel pass-card">
+  <div class="pass-icon">📱</div><h2>Passe le téléphone</h2>
+  <p class="small">Personne d'autre ne doit regarder l'écran.</p>
+  <div class="pass-name" id="passPlayerName"></div>
+  <p class="subtitle">Quand cette personne est prête, elle peut regarder sa carte secrète.</p>
+  <button onclick="showSecretCard()">👁️ Voir ma carte</button>
+ </div>
+</section>
+
+<section id="secretScreen" class="screen">
+ <div class="panel secret-card">
+  <h2 id="secretPlayerName"></h2>
+  <p class="small">Cette information est uniquement pour toi.</p>
+  <div class="secret-box">
+   <div class="secret-warning">🔒 NOTE SECRÈTE</div>
+   <div id="secretNumber" class="secret-number hidden-secret">?</div>
+   <div class="small">Retient bien cette note.</div>
+  </div>
+  <button id="revealButton" onclick="revealSecret()">👁️ Afficher ma note</button>
+  <button id="hideButton" class="secondary" style="display:none" onclick="hideSecret()">🙈 Cacher ma note</button>
+  <button id="nextPrivateButton" class="success" style="display:none" onclick="nextPrivatePlayer()">✓ J'ai retenu</button>
+ </div>
+</section>
+
+<section id="discussionStartScreen" class="screen">
+ <div class="panel discussion-box">
+  <div class="pass-icon">🗣️</div><h2>Tout le monde est prêt ?</h2>
+  <p class="subtitle">Discutez et essayez de trouver qui possède une note différente.</p>
+  <div class="info">⚠️ Ne montrez jamais votre note aux autres joueurs.</div>
+  <button onclick="startDiscussion()">🗣️ Commencer la discussion</button>
+ </div>
+</section>
+
+<section id="discussionScreen" class="screen">
+ <div class="panel discussion-box">
+  <div class="pass-icon">🗣️</div><h2>Discussion</h2>
+  <div id="themeCard" class="theme-card" style="display:none">
+   <div class="theme-label">Thème de la manche</div>
+   <div id="themeName" class="theme-name"></div>
+   <div class="theme-label" style="margin-top:14px">Votre question</div>
+   <div id="promptText" class="prompt-text"></div>
+  </div>
+  <p class="subtitle">Discutez, comparez vos réponses et essayez de repérer les notes différentes.</p>
+  <div id="timer" class="timer">02:00</div>
+  <button id="finishDiscussionButton" onclick="startVoting()">🗳️ Passer au vote</button>
+ </div>
+</section>
+
+<section id="voteScreen" class="screen">
+ <div class="panel">
+  <h2 id="voteTitle">🗳️ Vote</h2>
+  <p id="voteSubtitle" class="subtitle"></p>
+  <div id="voteList" class="vote-list"></div>
+  <button id="confirmVoteButton" class="success" onclick="confirmVote()" disabled>✓ Confirmer le vote</button>
+ </div>
+</section>
+
+<section id="resultScreen" class="screen">
+ <div class="panel result">
+  <div id="resultIcon" class="result-icon">🏆</div>
+  <div id="resultTitle" class="result-title">Résultat</div>
+  <p id="resultSubtitle" class="result-subtitle"></p>
+  <div id="playersResult" class="players-result"></div>
+  <button id="resultMainButton" onclick="nextRound()">🔄 Manche suivante</button>
+  <button class="secondary" onclick="showScreen('homeScreen')">🏠 Menu principal</button>
+ </div>
+</section>
 
 </div>
 
-
 <script>
-/* =========================================================
-   ÉTAT DU JEU
-========================================================= */
+/* THÈMES DU MODE D */
+const classicThemes = [
+ "Films","Séries","Musique","Jeux vidéo","Nourriture","Desserts",
+ "Boissons sans alcool","Animaux","Sports","Voyages","Pays","Villes",
+ "Vacances","École","Matières scolaires","Objets du quotidien",
+ "Technologies","Réseaux sociaux","Mode","Couleurs","Météo","Nature",
+ "Transports","Métiers","Super-pouvoirs","Personnages fictifs",
+ "Fêtes","Loisirs","Applications","Restaurants"
+];
 
-let players = [];
+const crazyThemes = [
+ "Règles absurdes","Objets maudits (fiction)","Concours impossibles",
+ "Pouvoirs inutiles","Punitions ridicules","Inventions catastrophiques",
+ "Monde à l'envers","Animaux au pouvoir","Repas improbables",
+ "Défis de logique absurdes","Lois absurdes","Talents inutiles",
+ "École complètement folle","Voyage impossible","Scénarios de dessin animé"
+];
 
-let gameSettings = {
-  playerCount: 5,
-  undercoverCount: 1,
-  discussionTime: 2,
-  difficulty: "easy"
-};
+/* Les questions sont adaptées automatiquement au thème tiré. */
+const questionTemplates = [
+ "Donne un exemple de {theme} que tu associerais à une note élevée.",
+ "Quel est le pire exemple de {theme} selon toi ?",
+ "Quel(le) {theme} mérite une note de 10 ?",
+ "Quel(le) {theme} mérite une note de 1 ?",
+ "Choisis un(e) {theme} que presque tout le monde connaît.",
+ "Quel(le) {theme} te semble le plus original(e) ?",
+ "Quel(le) {theme} conseillerais-tu à un ami ?",
+ "Quel(le) {theme} éviterais-tu de choisir ?",
+ "Quel(le) {theme} est le plus sous-estimé(e) ?",
+ "Quel(le) {theme} est le plus populaire ?",
+ "Donne un(e) {theme} qui correspond à ton humeur.",
+ "Quel(le) {theme} te fait le plus réfléchir ?",
+ "Quel(le) {theme} choisirais-tu pour impressionner les autres ?",
+ "Quel(le) {theme} est complètement inattendu(e) ?",
+ "Quel(le) {theme} choisirais-tu pour une journée parfaite ?",
+ "Quel(le) {theme} serait le plus drôle dans un dessin animé ?",
+ "Quel(le) {theme} est le plus difficile à départager ?",
+ "Donne un(e) {theme} que tu connais très bien.",
+ "Quel(le) {theme} choisirais-tu pour représenter ton groupe ?",
+ "Quel(le) {theme} pourrait créer le plus grand débat ?"
+];
 
-let currentPrivateIndex = 0;
-let currentVoterIndex = 0;
-let selectedVoteIndex = null;
+let players=[];
+let gameSettings={playerCount:5,undercoverCount:1,discussionTime:2,difficulty:"easy",modeD:true,themePool:"all"};
+let currentPrivateIndex=0;
+let currentVoterIndex=0;
+let selectedVoteIndex=null;
+let votes={};
+let discussionInterval=null;
+let remainingSeconds=0;
+let currentTheme="";
+let currentPrompt="";
 
-let discussionInterval = null;
-let remainingSeconds = 0;
-
-
-/* =========================================================
-   OUTILS
-========================================================= */
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
-
-  window.scrollTo(0, 0);
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+function goBack(){window.location.href="index.html";}
+function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=randomInt(0,i);
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
 }
 
-
-function goBack() {
-  window.location.href = "index.html";
+/* CONFIGURATION */
+function updatePlayerInputs(){
+ const count=Number(document.getElementById("playerCount").value);
+ const container=document.getElementById("playerInputs");
+ container.innerHTML="";
+ for(let i=0;i<count;i++){
+  const row=document.createElement("div");
+  row.className="player-row";
+  const number=document.createElement("div");
+  number.className="player-number";
+  number.textContent=i+1;
+  const input=document.createElement("input");
+  input.id=`playerName${i}`;
+  input.type="text";
+  input.maxLength=20;
+  input.placeholder=`Joueur ${i+1}`;
+  input.value=`Joueur ${i+1}`;
+  row.append(number,input);
+  container.appendChild(row);
+ }
 }
-
-
-function randomInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-
-function shuffle(array) {
-  const copy = [...array];
-
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-
-  return copy;
-}
-
-
-/* Évite qu'un nom joueur puisse injecter du HTML. */
-function escapeHTML(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
-
-
-/* =========================================================
-   CONFIGURATION
-========================================================= */
-
-function updatePlayerInputs() {
-  const count = Number(
-    document.getElementById("playerCount").value
-  );
-
-  const container = document.getElementById("playerInputs");
-
-  container.innerHTML = "";
-
-  for (let i = 0; i < count; i++) {
-    const row = document.createElement("div");
-
-    row.className = "player-row";
-
-    row.innerHTML = `
-      <div class="player-number">${i + 1}</div>
-
-      <input
-        id="playerName${i}"
-        type="text"
-        maxlength="20"
-        placeholder="Joueur ${i + 1}"
-        value="Joueur ${i + 1}"
-      >
-    `;
-
-    container.appendChild(row);
-  }
-}
-
-
 updatePlayerInputs();
 
-
-/* =========================================================
-   DIFFICULTÉ
-=========================================================
-
-   Chaque manche utilise UNE paire de notes :
-
-   Facile :
-      exemple 2 / 8
-      écart = 6 à 8
-
-   Moyen :
-      exemple 2 / 5
-      écart = 3 à 5
-
-   Difficile :
-      exemple 2 / 3
-      écart = 1
-
-   Subtil :
-      exemple 6 / 7
-      écart = 1
-      mais les paires sont choisies parmi des valeurs
-      particulièrement proches.
-
-   IMPORTANT :
-   - Tous les villageois ont exactement la même note.
-   - Tous les Undercover ont exactement la même autre note.
-   - Aucun rôle n'est affiché sur les cartes.
-========================================================= */
-
-const difficultyPairs = {
-
-  easy: [
-    [1, 7],
-    [1, 9],
-    [2, 8],
-    [2, 10],
-    [3, 9],
-    [3, 10],
-    [1, 8],
-    [2, 9]
-  ],
-
-  medium: [
-    [1, 4],
-    [2, 5],
-    [3, 6],
-    [4, 7],
-    [5, 8],
-    [6, 9],
-    [7, 10],
-    [1, 5],
-    [2, 6],
-    [3, 7]
-  ],
-
-  hard: [
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [4, 5],
-    [5, 6],
-    [6, 7],
-    [7, 8],
-    [8, 9],
-    [9, 10]
-  ],
-
-  subtle: [
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [4, 5],
-    [5, 6],
-    [6, 7],
-    [7, 8],
-    [8, 9],
-    [9, 10]
-  ]
+/* DIFFICULTÉS */
+const difficultyPairs={
+ easy:[[1,7],[1,9],[2,8],[2,10],[3,9],[3,10],[1,8],[2,9]],
+ medium:[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9],[7,10],[1,5],[2,6],[3,7]],
+ hard:[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]],
+ subtle:[[3,4],[4,5],[5,6],[6,7],[7,8]]
 };
-
-
-function getDifficulty() {
-  const selected = document.querySelector(
-    'input[name="difficulty"]:checked'
-  );
-
-  return selected ? selected.value : "easy";
+function getDifficulty(){
+ const selected=document.querySelector('input[name="difficulty"]:checked');
+ return selected?selected.value:"easy";
+}
+function generateNotes(){
+ const pairs=difficultyPairs[gameSettings.difficulty];
+ const pair=pairs[randomInt(0,pairs.length-1)];
+ return Math.random()<.5
+  ?{villageNote:pair[0],undercoverNote:pair[1]}
+  :{villageNote:pair[1],undercoverNote:pair[0]};
 }
 
+/* THÈME + QUESTION ALÉATOIRES */
+function generateThemeAndPrompt(){
+ if(!gameSettings.modeD){
+  currentTheme="";
+  currentPrompt="";
+  return;
+ }
+ let pool=[];
+ if(gameSettings.themePool==="classic")pool=classicThemes;
+ else if(gameSettings.themePool==="crazy")pool=crazyThemes;
+ else pool=[...classicThemes,...crazyThemes];
 
-function generateNotes() {
+ currentTheme=pool[randomInt(0,pool.length-1)];
+ const template=questionTemplates[randomInt(0,questionTemplates.length-1)];
+ currentPrompt=template.replaceAll("{theme}",currentTheme.toLowerCase());
 
-  const difficulty = gameSettings.difficulty;
-
-  const pairs = difficultyPairs[difficulty];
-
-  const pair = pairs[
-    randomInt(0, pairs.length - 1)
-  ];
-
-  /*
-    On mélange aussi l'ordre.
-
-    Par exemple :
-      [2, 8]
-
-    peut devenir :
-      villageois = 8
-      undercover = 2
-
-    ou :
-      villageois = 2
-      undercover = 8
-
-    Cela empêche de déduire automatiquement :
-    "le plus petit nombre = villageois".
-  */
-
-  if (Math.random() < 0.5) {
-    return {
-      villageNote: pair[0],
-      undercoverNote: pair[1]
-    };
-  }
-
-  return {
-    villageNote: pair[1],
-    undercoverNote: pair[0]
-  };
+ document.getElementById("themeName").textContent=currentTheme;
+ document.getElementById("promptText").textContent=currentPrompt;
+ document.getElementById("themeCard").style.display="block";
 }
 
-
-/* =========================================================
-   GÉNÉRATION DES RÔLES
-========================================================= */
-
-function generateRoles() {
-
-  const notes = generateNotes();
-
-  /*
-    Tous les joueurs commencent villageois.
-  */
-
-  players.forEach(player => {
-    player.role = "civil";
-    player.note = notes.villageNote;
-    player.alive = true;
-  });
-
-
-  /*
-    On mélange les indices pour choisir
-    aléatoirement les Undercover.
-  */
-
-  const indices = shuffle(
-    players.map((_, index) => index)
-  );
-
-  for (
-    let i = 0;
-    i < gameSettings.undercoverCount;
-    i++
-  ) {
-
-    const index = indices[i];
-
-    players[index].role = "undercover";
-
-    /*
-      IMPORTANT :
-      Tous les Undercover ont EXACTEMENT
-      la même note.
-    */
-
-    players[index].note = notes.undercoverNote;
-  }
+/* RÔLES */
+function generateRoles(){
+ const notes=generateNotes();
+ players.forEach(player=>{
+  player.role="civil";
+  player.note=notes.villageNote;
+  player.alive=true;
+ });
+ const indices=shuffle(players.map((_,index)=>index));
+ for(let i=0;i<gameSettings.undercoverCount;i++){
+  const player=players[indices[i]];
+  player.role="undercover";
+  player.note=notes.undercoverNote;
+ }
 }
 
-
-/* =========================================================
-   LANCER UNE PARTIE
-========================================================= */
-
-function startGame() {
-
-  const playerCount = Number(
-    document.getElementById("playerCount").value
-  );
-
-  const undercoverCount = Number(
-    document.getElementById("undercoverCount").value
-  );
-
-  const discussionTime = Number(
-    document.getElementById("discussionTime").value
-  );
-
-  /*
-    Vérification simple :
-    il doit rester au moins un joueur non-Undercover.
-  */
-
-  if (undercoverCount >= playerCount) {
-    alert(
-      "Il faut au moins un joueur qui ne soit pas Undercover."
-    );
-
-    return;
-  }
-
-
-  players = [];
-
-  for (let i = 0; i < playerCount; i++) {
-
-    const input = document.getElementById(
-      `playerName${i}`
-    );
-
-    let name = input.value.trim();
-
-    if (!name) {
-      name = `Joueur ${i + 1}`;
-    }
-
-    players.push({
-      name,
-      alive: true,
-      role: "civil",
-      note: null
-    });
-  }
-
-
-  gameSettings.playerCount = playerCount;
-  gameSettings.undercoverCount = undercoverCount;
-  gameSettings.discussionTime = discussionTime;
-  gameSettings.difficulty = getDifficulty();
-
-
-  generateRoles();
-
-
-  currentPrivateIndex = 0;
-
-  showPassScreen();
+/* DÉBUT DE PARTIE */
+function startGame(){
+ const playerCount=Number(document.getElementById("playerCount").value);
+ const undercoverCount=Number(document.getElementById("undercoverCount").value);
+ const discussionTime=Number(document.getElementById("discussionTime").value);
+ if(undercoverCount>=playerCount){
+  alert("Il faut au moins un joueur qui ne soit pas Undercover.");
+  return;
+ }
+ players=[];
+ for(let i=0;i<playerCount;i++){
+  let name=document.getElementById(`playerName${i}`).value.trim();
+  if(!name)name=`Joueur ${i+1}`;
+  players.push({name,alive:true,role:"civil",note:null});
+ }
+ gameSettings.playerCount=playerCount;
+ gameSettings.undercoverCount=undercoverCount;
+ gameSettings.discussionTime=discussionTime;
+ gameSettings.difficulty=getDifficulty();
+ gameSettings.modeD=document.getElementById("modeD").checked;
+ gameSettings.themePool=document.getElementById("themePool").value;
+ generateRoles();
+ currentPrivateIndex=0;
+ showPassScreen();
 }
 
-
-/* =========================================================
-   PASSAGE DU TÉLÉPHONE
-========================================================= */
-
-function showPassScreen() {
-
-  const player = players[currentPrivateIndex];
-
-  document.getElementById("passPlayerName").textContent =
-    player.name;
-
-  showScreen("passScreen");
+/* PASSAGE DU TÉLÉPHONE */
+function showPassScreen(){
+ document.getElementById("passPlayerName").textContent=players[currentPrivateIndex].name;
+ showScreen("passScreen");
+}
+function showSecretCard(){
+ const player=players[currentPrivateIndex];
+ document.getElementById("secretPlayerName").textContent=player.name;
+ const number=document.getElementById("secretNumber");
+ number.textContent=player.note;
+ number.classList.add("hidden-secret");
+ document.getElementById("revealButton").style.display="block";
+ document.getElementById("hideButton").style.display="none";
+ document.getElementById("nextPrivateButton").style.display="none";
+ showScreen("secretScreen");
+}
+function revealSecret(){
+ document.getElementById("secretNumber").classList.remove("hidden-secret");
+ document.getElementById("revealButton").style.display="none";
+ document.getElementById("hideButton").style.display="block";
+ document.getElementById("nextPrivateButton").style.display="block";
+}
+function hideSecret(){
+ document.getElementById("secretNumber").classList.add("hidden-secret");
+ document.getElementById("revealButton").style.display="block";
+ document.getElementById("hideButton").style.display="none";
+}
+function nextPrivatePlayer(){
+ currentPrivateIndex++;
+ if(currentPrivateIndex>=players.length){
+  generateThemeAndPrompt();
+  showScreen("discussionStartScreen");
+  return;
+ }
+ showPassScreen();
 }
 
-
-/* =========================================================
-   CARTE SECRÈTE
-========================================================= */
-
-function showSecretCard() {
-
-  const player = players[currentPrivateIndex];
-
-  document.getElementById("secretPlayerName").textContent =
-    player.name;
-
-  /*
-    IMPORTANT :
-    On affiche uniquement la NOTE.
-
-    On ne dit jamais :
-      "Tu es villageois"
-      "Tu es Undercover"
-
-    Le joueur doit le comprendre lui-même.
-  */
-
-  const numberElement =
-    document.getElementById("secretNumber");
-
-  numberElement.textContent = player.note;
-
-  numberElement.classList.add("hidden-secret");
-
-  document.getElementById("revealButton").style.display =
-    "block";
-
-  document.getElementById("hideButton").style.display =
-    "none";
-
-  document.getElementById("nextPrivateButton").style.display =
-    "none";
-
-  showScreen("secretScreen");
-}
-
-
-function revealSecret() {
-
-  document
-    .getElementById("secretNumber")
-    .classList.remove("hidden-secret");
-
-  document.getElementById("revealButton").style.display =
-    "none";
-
-  document.getElementById("hideButton").style.display =
-    "block";
-
-  document.getElementById("nextPrivateButton").style.display =
-    "block";
-}
-
-
-function hideSecret() {
-
-  document
-    .getElementById("secretNumber")
-    .classList.add("hidden-secret");
-
-  document.getElementById("revealButton").style.display =
-    "block";
-
-  document.getElementById("hideButton").style.display =
-    "none";
-}
-
-
-function nextPrivatePlayer() {
-
-  currentPrivateIndex++;
-
-  if (currentPrivateIndex >= players.length) {
-
-    showScreen("discussionStartScreen");
-
-    return;
-  }
-
-  showPassScreen();
-}
-
-
-/* =========================================================
-   DISCUSSION
-========================================================= */
-
-function startDiscussion() {
-
-  clearInterval(discussionInterval);
-
-  remainingSeconds =
-    gameSettings.discussionTime * 60;
-
+/* DISCUSSION ET CHRONOMÈTRE */
+function startDiscussion(){
+ clearInterval(discussionInterval);
+ remainingSeconds=gameSettings.discussionTime*60;
+ updateTimer();
+ showScreen("discussionScreen");
+ discussionInterval=setInterval(()=>{
+  remainingSeconds--;
   updateTimer();
-
-  showScreen("discussionScreen");
-
-  discussionInterval = setInterval(() => {
-
-    remainingSeconds--;
-
-    updateTimer();
-
-    if (remainingSeconds <= 0) {
-
-      clearInterval(discussionInterval);
-
-      remainingSeconds = 0;
-
-      updateTimer();
-
-      setTimeout(() => {
-        startVoting();
-      }, 600);
-    }
-
-  }, 1000);
+  if(remainingSeconds<=0){
+   clearInterval(discussionInterval);
+   remainingSeconds=0;
+   updateTimer();
+   setTimeout(startVoting,600);
+  }
+ },1000);
+}
+function updateTimer(){
+ const minutes=Math.floor(remainingSeconds/60);
+ const seconds=remainingSeconds%60;
+ const timer=document.getElementById("timer");
+ timer.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+ timer.classList.remove("warning","danger");
+ if(remainingSeconds<=30)timer.classList.add("warning");
+ if(remainingSeconds<=10){
+  timer.classList.remove("warning");
+  timer.classList.add("danger");
+ }
 }
 
+/* VOTE SECRET : chaque joueur vivant vote une fois */
+function getAlivePlayers(){return players.filter(player=>player.alive);}
+function startVoting(){
+ clearInterval(discussionInterval);
+ currentVoterIndex=0;
+ selectedVoteIndex=null;
+ votes={};
+ showVoteScreen();
+}
+function showVoteScreen(){
+ const alive=getAlivePlayers();
+ if(alive.length<=1){checkWinner();return;}
 
-function updateTimer() {
+ while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++;
+ if(currentVoterIndex>=players.length){
+  finishVoting();
+  return;
+ }
+ const voter=players[currentVoterIndex];
+ document.getElementById("voteTitle").textContent="🗳️ Vote";
+ document.getElementById("voteSubtitle").textContent=
+  `${voter.name}, choisis quelqu'un à éliminer.`;
+ selectedVoteIndex=null;
 
-  const minutes =
-    Math.floor(remainingSeconds / 60);
+ const list=document.getElementById("voteList");
+ list.innerHTML="";
+ alive.forEach(target=>{
+  if(target===voter)return;
+  const targetIndex=players.indexOf(target);
+  const button=document.createElement("button");
+  button.className="vote-button";
+  button.dataset.playerIndex=targetIndex;
+  const name=document.createElement("span");
+  name.textContent="👤 "+target.name;
+  const label=document.createElement("span");
+  label.className="small";
+  label.textContent="Voter";
+  button.append(name,label);
+  button.addEventListener("click",()=>selectVote(targetIndex));
+  list.appendChild(button);
+ });
+ const confirm=document.getElementById("confirmVoteButton");
+ confirm.disabled=true;
+ showScreen("voteScreen");
+}
+function selectVote(targetIndex){
+ selectedVoteIndex=targetIndex;
+ document.querySelectorAll(".vote-button").forEach(button=>{
+  button.classList.toggle("selected",Number(button.dataset.playerIndex)===targetIndex);
+ });
+ document.getElementById("confirmVoteButton").disabled=false;
+}
+function confirmVote(){
+ if(selectedVoteIndex===null)return;
+ const target=players[selectedVoteIndex];
+ const voter=players[currentVoterIndex];
+ if(!target||!target.alive||!voter||!voter.alive||target===voter)return;
 
-  const seconds =
-    remainingSeconds % 60;
-
-  const formatted =
-    String(minutes).padStart(2, "0")
-    + ":"
-    + String(seconds).padStart(2, "0");
-
-  const timer =
-    document.getElementById("timer");
-
-  timer.textContent = formatted;
-
-  timer.classList.remove(
-    "warning",
-    "danger"
-  );
-
-  if (remainingSeconds <= 30) {
-    timer.classList.add("warning");
-  }
-
-  if (remainingSeconds <= 10) {
-    timer.classList.remove("warning");
-    timer.classList.add("danger");
-  }
+ votes[selectedVoteIndex]=(votes[selectedVoteIndex]||0)+1;
+ currentVoterIndex++;
+ selectedVoteIndex=null;
+ showVoteScreen();
+}
+function finishVoting(){
+ const entries=Object.entries(votes);
+ if(entries.length===0){
+  showRoundResult("Aucun vote n'a été enregistré. Personne n'est éliminé.");
+  return;
+ }
+ const highest=Math.max(...entries.map(entry=>entry[1]));
+ const winners=entries.filter(entry=>entry[1]===highest);
+ if(winners.length!==1){
+  showRoundResult(`Égalité avec ${highest} vote(s) : personne n'est éliminé.`);
+  return;
+ }
+ const eliminated=players[Number(winners[0][0])];
+ eliminated.alive=false;
+ showRoundResult(
+  `${eliminated.name} a été éliminé(e) avec ${highest} vote(s). Son rôle était : ${eliminated.role==="undercover"?"Undercover":"Villageois"}.`
+ );
+}
+function showRoundResult(message){
+ const alive=getAlivePlayers();
+ const undercover=alive.filter(p=>p.role==="undercover").length;
+ const civil=alive.filter(p=>p.role==="civil").length;
+ document.getElementById("resultIcon").textContent="🗳️";
+ document.getElementById("resultTitle").textContent="Fin du vote";
+ document.getElementById("resultSubtitle").textContent=message;
+ document.getElementById("playersResult").innerHTML="";
+ const winner=getWinner();
+ const button=document.getElementById("resultMainButton");
+ if(winner){
+  showFinalResult(winner);
+  return;
+ }
+ button.textContent="🔄 Manche suivante";
+ button.onclick=nextRound;
+ players.forEach(player=>{
+  const row=document.createElement("div");
+  row.className="result-player";
+  const state=document.createElement("span");
+  state.className=player.alive?"alive":"dead";
+  state.textContent=player.name+(player.alive?" — en jeu":" — éliminé(e)");
+  const role=document.createElement("span");
+  role.textContent=player.alive?"":"Éliminé(e)";
+  row.append(state,role);
+  document.getElementById("playersResult").appendChild(row);
+ });
+ showScreen("resultScreen");
 }
 
-
-/* =========================================================
-   VOTE
-========================================================= */
-
-function startVoting() {
-
-  clearInterval(discussionInterval);
-
-  currentVoterIndex = 0;
-
-  selectedVoteIndex = null;
-
-  showVoteScreen();
+/* VICTOIRE */
+function getWinner(){
+ const alive=getAlivePlayers();
+ const undercover=alive.filter(p=>p.role==="undercover").length;
+ const civil=alive.filter(p=>p.role==="civil").length;
+ if(undercover===0)return "civil";
+ if(undercover>=civil)return "undercover";
+ return null;
+}
+function checkWinner(){
+ const winner=getWinner();
+ if(winner)showFinalResult(winner);
+ else showRoundResult("La partie continue.");
+}
+function showFinalResult(winner){
+ document.getElementById("resultIcon").textContent=winner==="civil"?"🎉":"🕵️";
+ document.getElementById("resultTitle").textContent=winner==="civil"?"Les villageois gagnent !":"Les Undercover gagnent !";
+ document.getElementById("resultSubtitle").textContent=winner==="civil"
+  ?"Tous les Undercover ont été éliminés."
+  :"Les Undercover sont au moins aussi nombreux que les villageois restants.";
+ const container=document.getElementById("playersResult");
+ container.innerHTML="";
+ players.forEach(player=>{
+  const row=document.createElement("div");
+  row.className="result-player";
+  const name=document.createElement("span");
+  name.className=player.alive?"alive":"dead";
+  name.textContent=player.name;
+  const role=document.createElement("span");
+  role.textContent=player.role==="undercover"?"🕵️ Undercover":"👤 Villageois";
+  row.append(name,role);
+  container.appendChild(row);
+ });
+ const button=document.getElementById("resultMainButton");
+ button.textContent="🔄 Rejouer une manche";
+ button.onclick=nextRound;
+ showScreen("resultScreen");
 }
 
-
-function getAlivePlayers() {
-  return players.filter(player => player.alive);
+/* MANCHE SUIVANTE */
+function nextRound(){
+ clearInterval(discussionInterval);
+ players.forEach(player=>{
+  player.alive=true;
+  player.role="civil";
+  player.note=null;
+ });
+ votes={};
+ generateRoles();
+ generateThemeAndPrompt();
+ currentPrivateIndex=0;
+ currentVoterIndex=0;
+ selectedVoteIndex=null;
+ showPassScreen();
 }
 
-
-function showVoteScreen() {
-
-  const alivePlayers = getAlivePlayers();
-
-  /*
-    Si un seul joueur reste, la partie est terminée.
-  */
-
-  if (alivePlayers.length <= 1) {
-
-    checkWinner();
-
-    return;
-  }
-
-
-  /*
-    Si le joueur actuel est éliminé,
-    on passe au suivant.
-  */
-
-  while (
-    currentVoterIndex < players.length &&
-    !players[currentVoterIndex].alive
-  ) {
-    currentVoterIndex++;
-  }
-
-
-  if (currentVoterIndex >= players.length) {
-
-    currentVoterIndex = 0;
-
-    while (
-      currentVoterIndex < players.length &&
-      !players[currentVoterIndex].alive
-    ) {
-      currentVoterIndex++;
-    }
-  }
-
-
-  const voter =
-    players[currentVoterIndex];
-
-  document.getElementById("voteTitle").textContent =
-    "🗳️ Vote";
-
-  document.getElementById("voteSubtitle").textContent =
-    `${voter.name}, choisis quelqu'un à éliminer.`;
-
-
-  selectedVoteIndex = null;
-
-  const list =
-    document.getElementById("voteList");
-
-  list.innerHTML = "";
-
-
-  alivePlayers.forEach((target, index) => {
-
-    /*
-      Un joueur ne peut pas voter contre lui-même.
-    */
-
-    if (target === voter) {
-      return;
-    }
-
-    const targetIndex =
-      players.indexOf(target);
-
-    const button =
-      document.createElement("button");
-
-    button.className = "vote-button";
-
-    button.dataset.playerIndex = targetIndex;
-
-    button.innerHTML = `
-      <span>👤 ${escapeHTML(target.name)}</span>
-      <span class="vote-number">
-        Voter
-      </span>
-    `;
-
-    button.addEventListener("click", () => {
-
-      selectVote(targetIndex);
-
-    });
-
-    list.appendChild(button);
-  });
-
-
-  const confirm =
-    document.getElementById("confirmVoteButton");
-
-  confirm.disabled = true;
-
-  confirm.style.opacity = ".5";
-
-
-  showScreen("voteScreen");
-}
-
-
-function selectVote(targetIndex) {
-
-  selectedVoteIndex = targetIndex;
-
-
-  document
-    .querySelectorAll(".vote-button")
-    .forEach(button => {
-
-      button.classList.remove("selected");
-
-      if (
-        Number(button.dataset.playerIndex)
-        === targetIndex
-      ) {
-        button.classList.add("selected");
-      }
-    });
-
-
-  const confirm =
-    document.getElementById("confirmVoteButton");
-
-  confirm.disabled = false;
-
-  confirm.style.opacity = "1";
-}
-
-
-function confirmVote() {
-
-  if (selectedVoteIndex === null) {
-    return;
-  }
-
-  const target =
-    players[selectedVoteIndex];
-
-  if (!target || !target.alive) {
-    return;
-  }
-
-
-  target.alive = false;
-
-
-  /*
-    On passe au prochain joueur vivant.
-  */
-
-  currentVoterIndex++;
-
-  while (
-    currentVoterIndex < players.length &&
-    !players[currentVoterIndex].alive
-  ) {
-    currentVoterIndex++;
-  }
-
-
-  /*
-    Si tout le monde a voté,
-    on vérifie la victoire.
-  */
-
-  if (
-    currentVoterIndex >= players.length
-  ) {
-
-    checkWinner();
-
-    return;
-  }
-
-
-  showVoteScreen();
-}
-
-
-/* =========================================================
-   CONDITIONS DE VICTOIRE
-========================================================= */
-
-function checkWinner() {
-
-  const alive = getAlivePlayers();
-
-  const aliveUndercover =
-    alive.filter(
-      player => player.role === "undercover"
-    ).length;
-
-  const aliveCivil =
-    alive.filter(
-      player => player.role === "civil"
-    ).length;
-
-
-  /*
-    Les villageois gagnent si aucun Undercover
-    n'est encore vivant.
-  */
-
-  if (aliveUndercover === 0) {
-
-    showResult("civil");
-
-    return;
-  }
-
-
-  /*
-    Les Undercover gagnent s'ils sont au moins
-    aussi nombreux que les villageois restants.
-  */
-
-  if (aliveUndercover >= aliveCivil) {
-
-    showResult("undercover");
-
-    return;
-  }
-
-
-  /*
-    Sinon la partie continue.
-  */
-
-  currentVoterIndex = 0;
-
-  showVoteScreen();
-}
-
-
-/* =========================================================
-   RESULTAT
-========================================================= */
-
-function showResult(winner) {
-
-  const icon =
-    document.getElementById("resultIcon");
-
-  const title =
-    document.getElementById("resultTitle");
-
-  const subtitle =
-    document.getElementById("resultSubtitle");
-
-
-  if (winner === "civil") {
-
-    icon.textContent = "🎉";
-
-    title.textContent =
-      "Les villageois gagnent !";
-
-    subtitle.textContent =
-      "Tous les Undercover ont été éliminés.";
-  }
-
-  else {
-
-    icon.textContent = "🕵️";
-
-    title.textContent =
-      "Les Undercover gagnent !";
-
-    subtitle.textContent =
-      "Les Undercover sont encore assez nombreux pour prendre le dessus.";
-  }
-
-
-  /*
-    On révèle les rôles UNIQUEMENT maintenant,
-    à la fin de la partie.
-
-    Pendant la phase secrète, ils ne sont jamais affichés.
-  */
-
-  const container =
-    document.getElementById("playersResult");
-
-  container.innerHTML = "";
-
-
-  players.forEach(player => {
-
-    const row =
-      document.createElement("div");
-
-    row.className = "result-player";
-
-
-    const roleText =
-      player.role === "undercover"
-        ? "🕵️ Undercover"
-        : "👤 Villageois";
-
-
-    row.innerHTML = `
-      <span class="${player.alive ? "alive" : "dead"}">
-        ${escapeHTML(player.name)}
-      </span>
-
-      <span>
-        ${roleText}
-      </span>
-    `;
-
-
-    container.appendChild(row);
-  });
-
-
-  showScreen("resultScreen");
-}
-
-
-/* =========================================================
-   MANCHE SUIVANTE
-========================================================= */
-
-function nextRound() {
-
-  /*
-    On remet tout le monde vivant.
-  */
-
-  players.forEach(player => {
-    player.alive = true;
-    player.role = "civil";
-    player.note = null;
-  });
-
-
-  /*
-    La configuration reste la même :
-      - nombre de joueurs
-      - nombre d'Undercover
-      - temps
-      - difficulté
-
-    On change seulement les rôles et les notes.
-  */
-
-  generateRoles();
-
-
-  currentPrivateIndex = 0;
-  currentVoterIndex = 0;
-  selectedVoteIndex = null;
-
-
-  showPassScreen();
-}
-
-
-/* =========================================================
-   EMPÊCHER LE RETOUR EN ARRIÈRE PENDANT LA PARTIE
-========================================================= */
-
-window.addEventListener("beforeunload", () => {
-  clearInterval(discussionInterval);
-});
+/* NETTOYAGE */
+window.addEventListener("beforeunload",()=>clearInterval(discussionInterval));
 </script>
-
 </body>
 </html>
