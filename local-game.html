@@ -2,141 +2,628 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undercover Notes — Local</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
 :root{--bg:#0f1020;--card:#1b1d35;--card2:#252846;--text:#f5f6ff;--muted:#aeb2d0;--primary:#7c5cff;--danger:#ff5d73;--success:#42d392;--warning:#ffbd59;--border:rgba(255,255,255,.1)}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#242754 0%,var(--bg) 45%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{width:100%;max-width:650px;margin:0 auto;padding:18px}
-.screen{display:none;min-height:calc(100vh - 36px);align-items:center;justify-content:center}.screen.active{display:flex}
-.panel{width:100%;background:rgba(27,29,53,.96);border:1px solid var(--border);border-radius:28px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.3)}
-.logo,.pass-icon,.result-icon{text-align:center;font-size:48px;margin-bottom:8px}
-h1{margin:0 0 8px;text-align:center;font-size:30px}h2{margin-top:0;font-size:25px}
-.subtitle{color:var(--muted);text-align:center;line-height:1.5;margin-bottom:25px}
-.section{margin-top:22px}label{display:block;font-weight:700;margin-bottom:8px}
-input,select{width:100%;border:1px solid var(--border);border-radius:15px;background:#121426;color:var(--text);padding:14px;outline:none}
-input:focus,select:focus{border-color:var(--primary)}
-button{width:100%;border:0;border-radius:16px;padding:15px 18px;font-weight:800;color:white;background:var(--primary);margin-top:12px;transition:transform .12s,opacity .12s}
-button:active{transform:scale(.98)}button.secondary{background:var(--card2)}button.danger{background:var(--danger)}button.success{background:var(--success);color:#07140e}
-.back{background:transparent;color:var(--muted);border:1px solid var(--border)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#242754 0%,var(--bg) 45%);color:var(--text);font-family:system-ui,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{width:100%;max-width:650px;margin:auto;padding:18px}
+.screen{display:none;min-height:calc(100vh - 36px);align-items:center;justify-content:center}
+.screen.active{display:flex}
+.panel{width:100%;background:rgba(27,29,53,.96);border:1px solid var(--border);border-radius:28px;padding:24px;box-shadow:0 20px 70px #0005}
+.logo,.pass-icon,.result-icon{text-align:center;font-size:48px}
+h1{text-align:center;font-size:30px}
+h2{margin-top:0;font-size:25px}
+.subtitle,.small{color:var(--muted);text-align:center;line-height:1.5}
+.section{margin-top:22px}
+label{display:block;font-weight:700;margin-bottom:8px}
+input,select{width:100%;border:1px solid var(--border);border-radius:15px;background:#121426;color:white;padding:14px}
+button{width:100%;border:0;border-radius:16px;padding:15px;margin-top:12px;font-weight:800;color:white;background:var(--primary)}
+button.secondary{background:var(--card2)}
+button.success{background:var(--success);color:#07140e}
+button:disabled{opacity:.5;cursor:not-allowed}
+.back{background:transparent;border:1px solid var(--border);color:var(--muted)}
 .difficulty-list,.theme-list{display:grid;gap:10px}
-.difficulty{position:relative}.difficulty input{position:absolute;opacity:0;pointer-events:none}
-.difficulty label{margin:0;padding:15px;border:1px solid var(--border);background:#121426;border-radius:16px;cursor:pointer}
-.difficulty input:checked+label{border-color:var(--primary);background:rgba(124,92,255,.16)}
-.difficulty-title{display:flex;justify-content:space-between;align-items:center}.difficulty-title strong{font-size:17px}
-.difficulty-description,.small{color:var(--muted);font-size:13px;margin-top:5px;font-weight:500}
-.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}
-.theme-panel{display:none;padding:15px;background:rgba(124,92,255,.08);border:1px solid var(--border);border-radius:16px;margin-top:12px}
-.theme-panel.visible{display:block}.theme-choice{display:flex;align-items:center;gap:10px;padding:10px;background:#121426;border:1px solid var(--border);border-radius:12px}
-.theme-choice input{width:18px;height:18px;accent-color:var(--primary);flex:0 0 auto}.theme-choice label{margin:0;flex:1}
+.difficulty input{position:absolute;opacity:0;width:1px}
+.difficulty label{padding:15px;border:1px solid var(--border);background:#121426;border-radius:16px;cursor:pointer}
+.difficulty input:checked+label{border-color:var(--primary);background:#7c5cff29}
+.difficulty-title{display:flex;justify-content:space-between}
+.difficulty-description,.small{font-size:13px;color:var(--muted)}
+.badge{padding:5px 9px;border-radius:999px;background:#ffffff14;font-size:12px}
+.theme-panel{display:none!important;padding:15px;background:#7c5cff18;border:1px solid var(--border);border-radius:16px;margin-top:12px}
+.theme-panel.visible{display:block!important}
+.theme-choice{display:flex;align-items:center;gap:10px;padding:10px;background:#121426;border:1px solid var(--border);border-radius:12px}
+.theme-choice input{width:20px;flex:0 0 20px;accent-color:var(--primary)}
+.theme-choice label{margin:0;flex:1}
 .player-list,.vote-list,.players-result{display:grid;gap:10px;margin-top:12px}
-.player-row{display:flex;align-items:center;gap:10px}.player-number{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800}.player-row input{flex:1}
-.info{padding:13px 15px;border-radius:14px;background:rgba(124,92,255,.1);color:var(--muted);line-height:1.45;margin-top:14px}
-.pass-card,.secret-card,.discussion-box,.result{text-align:center}.pass-name{font-size:29px;font-weight:900;margin:10px 0}
-.secret-box{margin:25px 0;padding:30px 20px;background:linear-gradient(145deg,#292d52,#17192d);border:1px solid rgba(255,255,255,.12);border-radius:24px}
-.secret-number{font-size:82px;line-height:1;font-weight:950;letter-spacing:-4px;margin:15px 0}.secret-warning{color:var(--warning);font-size:14px;font-weight:700}.hidden-secret{filter:blur(18px);user-select:none}
-.timer{text-align:center;font-size:64px;font-weight:900;margin:25px 0;font-variant-numeric:tabular-nums}.timer.warning{color:var(--warning)}.timer.danger{color:var(--danger)}
-.question-card{margin:18px 0 22px;padding:18px;background:linear-gradient(145deg,#292d52,#17192d);border:1px solid rgba(255,255,255,.12);border-radius:18px;text-align:left}
-.question-theme{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#c5b8ff;font-weight:900;margin-bottom:8px}
-.question-text{font-size:20px;line-height:1.35;font-weight:850}
-.vote-button{background:var(--card2);text-align:left;display:flex;align-items:center;justify-content:space-between}.vote-button.selected{background:var(--primary)}.vote-number{opacity:.7;font-size:13px}
-.result-icon{font-size:70px}.result-title{font-size:30px;font-weight:950;margin:10px 0}.result-subtitle{color:var(--muted);line-height:1.5}
-.result-player{display:flex;justify-content:space-between;padding:12px 14px;background:var(--card2);border-radius:13px}.alive{color:var(--success)}.dead{color:var(--danger);text-decoration:line-through}
-@media(max-width:480px){.app{padding:10px}.panel{padding:19px;border-radius:22px}h1{font-size:27px}.secret-number{font-size:72px}.timer{font-size:54px}}
+.player-row{display:flex;align-items:center;gap:10px}
+.player-number{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--card2);display:grid;place-items:center}
+.player-row input{flex:1}
+.info{padding:13px;background:#7c5cff18;border-radius:14px;color:var(--muted);margin-top:14px;line-height:1.5}
+.pass-card,.secret-card,.discussion-box,.result{text-align:center}
+.pass-name{font-size:29px;font-weight:900}
+.secret-box,.question-card{margin:22px 0;padding:25px;background:linear-gradient(145deg,#292d52,#17192d);border-radius:20px}
+.secret-number{font-size:82px;font-weight:950}
+.secret-warning{color:var(--warning);font-weight:800}
+.hidden-secret{filter:blur(18px)}
+.timer{font-size:64px;font-weight:900;margin:25px 0;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--warning)}
+.timer.danger{color:var(--danger)}
+.question-card{text-align:left}
+.question-theme{font-size:12px;color:#c5b8ff;font-weight:900;text-transform:uppercase;margin-bottom:8px}
+.question-text{font-size:20px;font-weight:850;line-height:1.4}
+.vote-button{background:var(--card2);text-align:left}
+.vote-button.selected{background:var(--primary)}
+.result-title{font-size:30px;font-weight:950}
+.result-subtitle{color:var(--muted)}
+.result-player{display:flex;justify-content:space-between;padding:12px;background:var(--card2);border-radius:13px}
+.alive{color:var(--success)}
+.dead{color:var(--danger);text-decoration:line-through}
+@media(max-width:480px){.app{padding:10px}.panel{padding:19px}.timer{font-size:54px}}
 </style>
 </head>
 <body>
 <div class="app">
-<section id="homeScreen" class="screen active"><div class="panel">
-<div class="logo">🕵️</div><h1>Undercover Notes</h1>
+
+<section id="homeScreen" class="screen active">
+<div class="panel">
+<div class="logo">🕵️</div>
+<h1>Undercover Notes</h1>
 <p class="subtitle">Mode local<br>Un seul téléphone, plusieurs joueurs.</p>
 <button onclick="showScreen('setupScreen')">🎮 Nouvelle partie</button>
 <button class="back" onclick="goBack()">← Retour</button>
-</div></section>
+</div>
+</section>
 
-<section id="setupScreen" class="screen"><div class="panel">
+<section id="setupScreen" class="screen">
+<div class="panel">
 <h2>⚙️ Configuration</h2>
-<div class="section"><label for="playerCount">Nombre de joueurs</label><select id="playerCount" onchange="updatePlayerInputs()">
-<option value="3">3 joueurs</option><option value="4">4 joueurs</option><option value="5" selected>5 joueurs</option><option value="6">6 joueurs</option><option value="7">7 joueurs</option><option value="8">8 joueurs</option><option value="9">9 joueurs</option><option value="10">10 joueurs</option></select></div>
-<div class="section"><label for="undercoverCount">Nombre d'Undercover</label><select id="undercoverCount"><option value="1">1 Undercover</option><option value="2">2 Undercover</option><option value="3">3 Undercover</option><option value="4">4 Undercover</option></select><div class="info">💡 Pour une partie équilibrée, 1 ou 2 Undercover sont généralement adaptés aux petits groupes.</div></div>
-<div class="section"><label for="discussionTime">Temps de discussion</label><select id="discussionTime"><option value="1">1 minute</option><option value="2" selected>2 minutes</option><option value="3">3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option></select></div>
-<div class="section"><label>🎯 Difficulté</label><div class="difficulty-list">
-<div class="difficulty"><input type="radio" name="difficulty" id="easy" value="easy" checked onchange="toggleThemes()"><label for="easy"><div class="difficulty-title"><strong>🟢 Facile</strong><span class="badge">Très différent</span></div><div class="difficulty-description">Les deux notes sont très éloignées.</div></label></div>
-<div class="difficulty"><input type="radio" name="difficulty" id="medium" value="medium" onchange="toggleThemes()"><label for="medium"><div class="difficulty-title"><strong>🟡 Moyen</strong><span class="badge">Différent</span></div><div class="difficulty-description">Les notes sont différentes, mais il faut réfléchir.</div></label></div>
-<div class="difficulty"><input type="radio" name="difficulty" id="hard" value="hard" onchange="toggleThemes()"><label for="hard"><div class="difficulty-title"><strong>🔴 Difficile (mode D)</strong><span class="badge">Proche</span></div><div class="difficulty-description">Les notes sont très proches et les questions pimentent la discussion.</div></label></div>
-<div class="difficulty"><input type="radio" name="difficulty" id="subtle" value="subtle" onchange="toggleThemes()"><label for="subtle"><div class="difficulty-title"><strong>🟣 Subtil</strong><span class="badge">Très proche</span></div><div class="difficulty-description">Des notes presque identiques.</div></label></div>
+
+<div class="section">
+<label>Nombre de joueurs</label>
+<select id="playerCount" onchange="updatePlayerInputs()">
+<option value="3">3 joueurs</option>
+<option value="4">4 joueurs</option>
+<option value="5" selected>5 joueurs</option>
+<option value="6">6 joueurs</option>
+<option value="7">7 joueurs</option>
+<option value="8">8 joueurs</option>
+<option value="9">9 joueurs</option>
+<option value="10">10 joueurs</option>
+</select>
 </div>
-<div id="themePanel" class="theme-panel"><strong>🎲 Thématiques du mode D</strong><p class="small">Choisis un ou plusieurs thèmes. Le jeu tirera un thème et une question au hasard à chaque manche.</p><div id="themeList" class="theme-list"></div><div class="info">Les questions restent les mêmes pour tous les joueurs pendant une manche. La catégorie « Tabou & provoc » reste suggestive et non explicite.</div></div>
+
+<div class="section">
+<label>Nombre d'Undercover</label>
+<select id="undercoverCount">
+<option value="1">1 Undercover</option>
+<option value="2">2 Undercover</option>
+<option value="3">3 Undercover</option>
+<option value="4">4 Undercover</option>
+</select>
 </div>
-<div class="section"><label>👥 Noms des joueurs</label><div id="playerInputs" class="player-list"></div></div>
-<button onclick="startGame()">🚀 Lancer la partie</button><button class="back" onclick="showScreen('homeScreen')">← Retour</button>
-</div></section>
 
-<section id="passScreen" class="screen"><div class="panel pass-card"><div class="pass-icon">📱</div><h2>Passe le téléphone</h2><p class="small">Personne d'autre ne doit regarder l'écran.</p><div class="pass-name" id="passPlayerName"></div><p class="subtitle">Quand cette personne est prête, elle peut regarder sa carte secrète.</p><button onclick="showSecretCard()">👁️ Voir ma carte</button></div></section>
+<div class="section">
+<label>Temps de discussion</label>
+<select id="discussionTime">
+<option value="1">1 minute</option>
+<option value="2" selected>2 minutes</option>
+<option value="3">3 minutes</option>
+<option value="4">4 minutes</option>
+<option value="5">5 minutes</option>
+</select>
+</div>
 
-<section id="secretScreen" class="screen"><div class="panel secret-card"><h2 id="secretPlayerName"></h2><p class="small">Cette information est uniquement pour toi.</p><div class="secret-box"><div class="secret-warning">🔒 NOTE SECRÈTE</div><div id="secretNumber" class="secret-number hidden-secret">?</div><div class="small">Retient bien cette note.</div></div><button id="revealButton" onclick="revealSecret()">👁️ Afficher ma note</button><button id="hideButton" class="secondary" style="display:none" onclick="hideSecret()">🙈 Cacher ma note</button><button id="nextPrivateButton" class="success" style="display:none" onclick="nextPrivatePlayer()">✓ J'ai retenu</button></div></section>
+<div class="section">
+<label>🎯 Difficulté</label>
+<div class="difficulty-list">
 
-<section id="discussionStartScreen" class="screen"><div class="panel discussion-box"><div class="pass-icon">🗣️</div><h2>Tout le monde est prêt ?</h2><p class="subtitle">Discutez et essayez de trouver qui possède une note différente.</p><div class="info">⚠️ Ne montrez jamais votre note aux autres joueurs.</div><button onclick="startDiscussion()">🗣️ Commencer la discussion</button></div></section>
+<div class="difficulty">
+<input type="radio" name="difficulty" id="easy" value="easy" checked>
+<label for="easy"><div class="difficulty-title"><strong>🟢 Facile</strong><span class="badge">Très différent</span></div></label>
+</div>
 
-<section id="discussionScreen" class="screen"><div class="panel discussion-box"><div class="pass-icon">🗣️</div><h2>Discussion</h2><div id="roundQuestion" class="question-card" style="display:none"><div id="questionTheme" class="question-theme"></div><div id="questionText" class="question-text"></div></div><p class="subtitle">Discutez, comparez vos réponses et essayez de repérer les notes différentes.</p><div id="timer" class="timer">02:00</div><button onclick="startVoting()">🗳️ Passer au vote</button></div></section>
+<div class="difficulty">
+<input type="radio" name="difficulty" id="medium" value="medium">
+<label for="medium"><div class="difficulty-title"><strong>🟡 Moyen</strong><span class="badge">Différent</span></div></label>
+</div>
 
-<section id="voteScreen" class="screen"><div class="panel"><h2>🗳️ Vote</h2><p id="voteSubtitle" class="subtitle"></p><div id="voteList" class="vote-list"></div><button id="confirmVoteButton" class="success" onclick="confirmVote()" disabled>✓ Confirmer le vote</button></div></section>
+<div class="difficulty">
+<input type="radio" name="difficulty" id="hard" value="hard">
+<label for="hard"><div class="difficulty-title"><strong>🔴 Difficile (mode D)</strong><span class="badge">Questions aléatoires</span></div></label>
+</div>
 
-<section id="resultScreen" class="screen"><div class="panel result"><div id="resultIcon" class="result-icon">🏆</div><div id="resultTitle" class="result-title">Résultat</div><p id="resultSubtitle" class="result-subtitle"></p><div id="playersResult" class="players-result"></div><button onclick="nextRound()">🔄 Manche suivante</button><button class="secondary" onclick="clearInterval(discussionInterval);showScreen('homeScreen')">🏠 Menu principal</button></div></section>
+<div class="difficulty">
+<input type="radio" name="difficulty" id="subtle" value="subtle">
+<label for="subtle"><div class="difficulty-title"><strong>🟣 Subtil</strong><span class="badge">Très proche</span></div></label>
+</div>
+
+</div>
+
+<div id="themePanel" class="theme-panel">
+<strong>🎲 Thématiques du mode D</strong>
+<p class="small">Choisis les thèmes que tu souhaites retrouver. Le jeu en tirera un au hasard à chaque manche.</p>
+<div id="themeList" class="theme-list"></div>
+<div class="info">La question tirée sera affichée pendant la discussion.</div>
+</div>
+</div>
+
+<div class="section">
+<label>👥 Noms des joueurs</label>
+<div id="playerInputs" class="player-list"></div>
+</div>
+
+<button onclick="startGame()">🚀 Lancer la partie</button>
+<button class="back" onclick="showScreen('homeScreen')">← Retour</button>
+</div>
+</section>
+
+<section id="passScreen" class="screen">
+<div class="panel pass-card">
+<div class="pass-icon">📱</div>
+<h2>Passe le téléphone</h2>
+<p class="small">Personne d'autre ne doit regarder.</p>
+<div class="pass-name" id="passPlayerName"></div>
+<button onclick="showSecretCard()">👁️ Voir ma carte</button>
+</div>
+</section>
+
+<section id="secretScreen" class="screen">
+<div class="panel secret-card">
+<h2 id="secretPlayerName"></h2>
+<p class="small">Cette information est uniquement pour toi.</p>
+<div class="secret-box">
+<div class="secret-warning">🔒 NOTE SECRÈTE</div>
+<div id="secretNumber" class="secret-number hidden-secret">?</div>
+</div>
+<button id="revealButton" onclick="revealSecret()">👁️ Afficher ma note</button>
+<button id="hideButton" class="secondary" style="display:none" onclick="hideSecret()">🙈 Cacher ma note</button>
+<button id="nextPrivateButton" class="success" style="display:none" onclick="nextPrivatePlayer()">✓ J'ai retenu</button>
+</div>
+</section>
+
+<section id="discussionStartScreen" class="screen">
+<div class="panel discussion-box">
+<div class="pass-icon">🗣️</div>
+<h2>Tout le monde est prêt ?</h2>
+<p class="subtitle">Discutez et trouvez qui possède une note différente.</p>
+<button onclick="startDiscussion()">🗣️ Commencer la discussion</button>
+</div>
+</section>
+
+<section id="discussionScreen" class="screen">
+<div class="panel discussion-box">
+<div class="pass-icon">🗣️</div>
+<h2>Discussion</h2>
+<div id="roundQuestion" class="question-card" style="display:none">
+<div id="questionTheme" class="question-theme"></div>
+<div id="questionText" class="question-text"></div>
+</div>
+<p class="subtitle">Comparez vos réponses et repérez les notes différentes.</p>
+<div id="timer" class="timer">02:00</div>
+<button onclick="startVoting()">🗳️ Passer au vote</button>
+</div>
+</section>
+
+<section id="voteScreen" class="screen">
+<div class="panel">
+<h2>🗳️ Vote</h2>
+<p id="voteSubtitle" class="subtitle"></p>
+<div id="voteList" class="vote-list"></div>
+<button id="confirmVoteButton" class="success" onclick="confirmVote()" disabled>✓ Confirmer le vote</button>
+</div>
+</section>
+
+<section id="resultScreen" class="screen">
+<div class="panel result">
+<div id="resultIcon" class="result-icon">🏆</div>
+<div id="resultTitle" class="result-title"></div>
+<p id="resultSubtitle" class="result-subtitle"></p>
+<div id="playersResult" class="players-result"></div>
+<button onclick="nextRound()">🔄 Manche suivante</button>
+<button class="secondary" onclick="clearInterval(discussionInterval);showScreen('homeScreen')">🏠 Menu principal</button>
+</div>
+</section>
 </div>
 
 <script>
-let players=[],currentPrivateIndex=0,currentVoterIndex=0,selectedVoteIndex=null,discussionInterval=null,remainingSeconds=0;
-let gameSettings={playerCount:5,undercoverCount:1,discussionTime:2,difficulty:"easy",selectedThemes:[]};
+let players=[];
+let currentPrivateIndex=0;
+let currentVoterIndex=0;
+let selectedVoteIndex=null;
+let discussionInterval=null;
+let remainingSeconds=0;
 let currentQuestion=null;
 
-const themes={
-"Cinéma & séries":["Donnez-moi un film qui correspond à votre note.","Donnez-moi un acteur ou une actrice qui correspond à votre note.","Donnez-moi une série qui correspond à votre note.","Donnez-moi un méchant de cinéma qui correspond à votre note.","Donnez-moi un personnage de fiction qui correspond à votre note.","Donnez-moi une scène de film qui correspond à votre note.","Donnez-moi une comédie qui correspond à votre note.","Donnez-moi un film d'horreur qui correspond à votre note."],
-"Réseaux sociaux":["Donnez-moi un réseau social qui correspond à votre note.","Donnez-moi un type de publication qui correspond à votre note.","Donnez-moi une tendance Internet qui correspond à votre note.","Donnez-moi un influenceur fictif qui correspond à votre note.","Donnez-moi une excuse pour ne pas répondre à un message qui correspond à votre note.","Donnez-moi une phrase de bio qui correspond à votre note.","Donnez-moi une raison de bloquer quelqu'un qui correspond à votre note."],
-"Jeux vidéo":["Donnez-moi un jeu vidéo qui correspond à votre note.","Donnez-moi un personnage de jeu vidéo qui correspond à votre note.","Donnez-moi un boss final qui correspond à votre note.","Donnez-moi une excuse de joueur qui correspond à votre note.","Donnez-moi un objet de jeu vidéo qui correspond à votre note.","Donnez-moi une mission secondaire qui correspond à votre note."],
-"Musique":["Donnez-moi une chanson qui correspond à votre note.","Donnez-moi un chanteur ou une chanteuse qui correspond à votre note.","Donnez-moi un genre musical qui correspond à votre note.","Donnez-moi un titre à mettre dans une soirée qui correspond à votre note.","Donnez-moi un clip musical qui correspond à votre note.","Donnez-moi un groupe qui correspond à votre note."],
-"Sport":["Donnez-moi un sport qui correspond à votre note.","Donnez-moi un sportif ou une sportive qui correspond à votre note.","Donnez-moi une célébration de victoire qui correspond à votre note.","Donnez-moi une excuse de sportif qui correspond à votre note.","Donnez-moi une épreuve sportive qui correspond à votre note."],
-"Culture générale":["Donnez-moi un pays qui correspond à votre note.","Donnez-moi une invention qui correspond à votre note.","Donnez-moi une personnalité historique qui correspond à votre note.","Donnez-moi une matière scolaire qui correspond à votre note.","Donnez-moi un animal qui correspond à votre note.","Donnez-moi une époque historique qui correspond à votre note."],
-"Humour noir":["Donnez-moi une situation tellement gênante qu'elle en devient drôle et qui correspond à votre note.","Donnez-moi une mauvaise excuse qui correspond à votre note.","Donnez-moi un titre de fait divers complètement absurde qui correspond à votre note.","Donnez-moi une façon ridicule de devenir célèbre qui correspond à votre note.","Donnez-moi une catastrophe imaginaire et absurde qui correspond à votre note.","Donnez-moi une phrase à ne surtout pas dire à un mariage qui correspond à votre note."],
-"Nourriture":["Donnez-moi un plat qui correspond à votre note.","Donnez-moi un aliment à défendre coûte que coûte qui correspond à votre note.","Donnez-moi une saveur de glace qui correspond à votre note.","Donnez-moi un repas de lendemain de fête qui correspond à votre note.","Donnez-moi une association alimentaire improbable qui correspond à votre note."],
-"Tabou & provoc":["Donnez-moi un secret gênant fictif qui correspond à votre note.","Donnez-moi une opinion impopulaire qui correspond à votre note.","Donnez-moi une chose qu'on n'ose pas avouer en public qui correspond à votre note.","Donnez-moi une excuse honteuse pour annuler un rendez-vous qui correspond à votre note.","Donnez-moi une phrase qui mettrait un dîner mal à l'aise qui correspond à votre note.","Donnez-moi un red flag qui correspond à votre note.","Donnez-moi une situation de malaise extrême qui correspond à votre note.","Donnez-moi une règle sociale absurde à enfreindre qui correspond à votre note."],
-"Scénarios déjantés":["Donnez-moi un super-pouvoir inutile qui correspond à votre note.","Donnez-moi une raison absurde de finir au journal télévisé qui correspond à votre note.","Donnez-moi un métier complètement improbable qui correspond à votre note.","Donnez-moi une apocalypse ridicule qui correspond à votre note.","Donnez-moi une invention qui ne devrait jamais exister et qui correspond à votre note.","Donnez-moi une excuse pour fuir une planète qui correspond à votre note.","Donnez-moi un personnage historique dans une télé-réalité qui correspond à votre note."]
+let gameSettings={
+playerCount:5,
+undercoverCount:1,
+discussionTime:2,
+difficulty:"easy",
+selectedThemes:[]
 };
 
-function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+const themes={
+"Cinéma & séries":[
+"Donnez-moi un film qui correspond à votre note.",
+"Donnez-moi un acteur ou une actrice qui correspond à votre note.",
+"Donnez-moi une série qui correspond à votre note.",
+"Donnez-moi un méchant de cinéma qui correspond à votre note.",
+"Donnez-moi un personnage de fiction qui correspond à votre note.",
+"Donnez-moi une comédie qui correspond à votre note."
+],
+"Réseaux sociaux":[
+"Donnez-moi un réseau social qui correspond à votre note.",
+"Donnez-moi une tendance Internet qui correspond à votre note.",
+"Donnez-moi une raison de bloquer quelqu'un qui correspond à votre note.",
+"Donnez-moi une excuse pour ne pas répondre à un message qui correspond à votre note.",
+"Donnez-moi une phrase de bio qui correspond à votre note."
+],
+"Jeux vidéo":[
+"Donnez-moi un jeu vidéo qui correspond à votre note.",
+"Donnez-moi un personnage de jeu vidéo qui correspond à votre note.",
+"Donnez-moi un boss final qui correspond à votre note.",
+"Donnez-moi une mission secondaire qui correspond à votre note."
+],
+"Musique":[
+"Donnez-moi une chanson qui correspond à votre note.",
+"Donnez-moi un chanteur ou une chanteuse qui correspond à votre note.",
+"Donnez-moi un genre musical qui correspond à votre note.",
+"Donnez-moi un groupe qui correspond à votre note."
+],
+"Sport":[
+"Donnez-moi un sport qui correspond à votre note.",
+"Donnez-moi un sportif ou une sportive qui correspond à votre note.",
+"Donnez-moi une célébration de victoire qui correspond à votre note."
+],
+"Culture générale":[
+"Donnez-moi un pays qui correspond à votre note.",
+"Donnez-moi une invention qui correspond à votre note.",
+"Donnez-moi un animal qui correspond à votre note.",
+"Donnez-moi une époque historique qui correspond à votre note."
+],
+"Humour noir":[
+"Donnez-moi une situation gênante qui correspond à votre note.",
+"Donnez-moi une mauvaise excuse qui correspond à votre note.",
+"Donnez-moi un titre de fait divers complètement absurde qui correspond à votre note.",
+"Donnez-moi une phrase à ne surtout pas dire à un mariage qui correspond à votre note."
+],
+"Nourriture":[
+"Donnez-moi un plat qui correspond à votre note.",
+"Donnez-moi une saveur de glace qui correspond à votre note.",
+"Donnez-moi une association alimentaire improbable qui correspond à votre note."
+],
+"Tabou & provoc":[
+"Donnez-moi un secret gênant fictif qui correspond à votre note.",
+"Donnez-moi une opinion impopulaire qui correspond à votre note.",
+"Donnez-moi une chose qu'on n'ose pas avouer en public qui correspond à votre note.",
+"Donnez-moi une excuse honteuse pour annuler un rendez-vous qui correspond à votre note.",
+"Donnez-moi un red flag qui correspond à votre note."
+],
+"Scénarios déjantés":[
+"Donnez-moi un super-pouvoir inutile qui correspond à votre note.",
+"Donnez-moi une raison absurde de finir au journal télévisé qui correspond à votre note.",
+"Donnez-moi un métier complètement improbable qui correspond à votre note.",
+"Donnez-moi une apocalypse ridicule qui correspond à votre note.",
+"Donnez-moi une invention qui ne devrait jamais exister et qui correspond à votre note."
+]
+};
+
+function showScreen(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
 function goBack(){window.location.href="index.html"}
 function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
-function shuffle(a){const c=[...a];for(let i=c.length-1;i>0;i--){const j=randomInt(0,i);[c[i],c[j]]=[c[j],c[i]]}return c}
-function escapeHTML(v){return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+function shuffle(a){
+const c=[...a];
+for(let i=c.length-1;i>0;i--){
+const j=randomInt(0,i);
+[c[i],c[j]]=[c[j],c[i]];
+}
+return c;
+}
 
-function updatePlayerInputs(){const n=Number(document.getElementById("playerCount").value),box=document.getElementById("playerInputs");box.innerHTML="";for(let i=0;i<n;i++){const row=document.createElement("div");row.className="player-row";row.innerHTML=`<div class="player-number">${i+1}</div><input id="playerName${i}" maxlength="20" placeholder="Joueur ${i+1}" value="Joueur ${i+1}">`;box.appendChild(row)}}
-function buildThemeChoices(){const box=document.getElementById("themeList");box.innerHTML="";Object.keys(themes).forEach((theme,i)=>{const row=document.createElement("div");row.className="theme-choice";row.innerHTML=`<input type="checkbox" id="theme${i}" value="${escapeHTML(theme)}" ${i===0?"checked":""}><label for="theme${i}">${escapeHTML(theme)}</label>`;box.appendChild(row)})}
-function toggleThemes(){const hard=document.getElementById("hard").checked;document.getElementById("themePanel").classList.toggle("visible",hard)}
-updatePlayerInputs();buildThemeChoices();
-const difficultyPairs={easy:[[1,7],[1,9],[2,8],[2,10],[3,9],[3,10],[1,8],[2,9]],medium:[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9],[7,10],[1,5],[2,6],[3,7]],hard:[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]],subtle:[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]]};
-function getDifficulty(){return document.querySelector('input[name="difficulty"]:checked')?.value||"easy"}
-function generateNotes(){const p=difficultyPairs[gameSettings.difficulty],pair=p[randomInt(0,p.length-1)];return Math.random()<.5?{villageNote:pair[0],undercoverNote:pair[1]}:{villageNote:pair[1],undercoverNote:pair[0]}}
-function generateQuestion(){currentQuestion=null;if(gameSettings.difficulty!=="hard"||!gameSettings.selectedThemes.length)return;const theme=gameSettings.selectedThemes[randomInt(0,gameSettings.selectedThemes.length-1)];const pool=themes[theme];currentQuestion={theme,question:pool[randomInt(0,pool.length-1)]};}
-function generateRoles(){const notes=generateNotes();players.forEach(p=>{p.role="civil";p.note=notes.villageNote;p.alive=true});shuffle(players.map((_,i)=>i)).slice(0,gameSettings.undercoverCount).forEach(i=>{players[i].role="undercover";players[i].note=notes.undercoverNote});generateQuestion()}
-function startGame(){const count=+document.getElementById("playerCount").value,under=+document.getElementById("undercoverCount").value;if(under>=count){alert("Il faut au moins un joueur qui ne soit pas Undercover.");return}gameSettings={playerCount:count,undercoverCount:under,discussionTime:+document.getElementById("discussionTime").value,difficulty:getDifficulty(),selectedThemes:[]};if(gameSettings.difficulty==="hard"){gameSettings.selectedThemes=[...document.querySelectorAll("#themeList input:checked")].map(x=>x.value);if(!gameSettings.selectedThemes.length){alert("Choisis au moins une thématique pour le mode Difficile.");return}}
-players=[];for(let i=0;i<count;i++){let name=document.getElementById("playerName"+i).value.trim()||`Joueur ${i+1}`;players.push({name,alive:true,role:"civil",note:null})}generateRoles();currentPrivateIndex=0;currentVoterIndex=0;showPassScreen()}
-function showPassScreen(){document.getElementById("passPlayerName").textContent=players[currentPrivateIndex].name;showScreen("passScreen")}
-function showSecretCard(){const p=players[currentPrivateIndex];document.getElementById("secretPlayerName").textContent=p.name;const el=document.getElementById("secretNumber");el.textContent=p.note;el.classList.add("hidden-secret");document.getElementById("revealButton").style.display="block";document.getElementById("hideButton").style.display="none";document.getElementById("nextPrivateButton").style.display="none";showScreen("secretScreen")}
-function revealSecret(){document.getElementById("secretNumber").classList.remove("hidden-secret");document.getElementById("revealButton").style.display="none";document.getElementById("hideButton").style.display="block";document.getElementById("nextPrivateButton").style.display="block"}
-function hideSecret(){document.getElementById("secretNumber").classList.add("hidden-secret");document.getElementById("revealButton").style.display="block";document.getElementById("hideButton").style.display="none"}
-function nextPrivatePlayer(){currentPrivateIndex++;if(currentPrivateIndex>=players.length){showScreen("discussionStartScreen");return}showPassScreen()}
-function startDiscussion(){clearInterval(discussionInterval);remainingSeconds=gameSettings.discussionTime*60;const card=document.getElementById("roundQuestion");if(currentQuestion){card.style.display="block";document.getElementById("questionTheme").textContent="🎲 "+currentQuestion.theme;document.getElementById("questionText").textContent=currentQuestion.question}else{card.style.display="none"}updateTimer();showScreen("discussionScreen");discussionInterval=setInterval(()=>{remainingSeconds--;updateTimer();if(remainingSeconds<=0){clearInterval(discussionInterval);remainingSeconds=0;updateTimer();setTimeout(startVoting,600)}},1000)}
-function updateTimer(){const m=Math.floor(remainingSeconds/60),s=remainingSeconds%60,t=document.getElementById("timer");t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");t.classList.remove("warning","danger");if(remainingSeconds<=30)t.classList.add("warning");if(remainingSeconds<=10){t.classList.remove("warning");t.classList.add("danger")}}
-function startVoting(){clearInterval(discussionInterval);currentVoterIndex=0;selectedVoteIndex=null;showVoteScreen()}
+function escapeHTML(v){
+return String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+function updatePlayerInputs(){
+const n=Number(document.getElementById("playerCount").value);
+const box=document.getElementById("playerInputs");
+box.innerHTML="";
+for(let i=0;i<n;i++){
+const row=document.createElement("div");
+row.className="player-row";
+row.innerHTML=`<div class="player-number">${i+1}</div><input id="playerName${i}" maxlength="20" value="Joueur ${i+1}">`;
+box.appendChild(row);
+}
+}
+
+function buildThemeChoices(){
+const box=document.getElementById("themeList");
+box.innerHTML="";
+Object.keys(themes).forEach((theme,i)=>{
+const row=document.createElement("div");
+row.className="theme-choice";
+row.innerHTML=`<input type="checkbox" id="theme${i}" value="${escapeHTML(theme)}" ${i===0?"checked":""}><label for="theme${i}">${escapeHTML(theme)}</label>`;
+box.appendChild(row);
+});
+}
+
+function toggleThemes(){
+const panel=document.getElementById("themePanel");
+const hard=document.getElementById("hard").checked;
+panel.classList.toggle("visible",hard);
+}
+
+function getDifficulty(){
+return document.querySelector('input[name="difficulty"]:checked').value;
+}
+
+function getSelectedThemes(){
+return [...document.querySelectorAll("#themeList input:checked")].map(x=>x.value);
+}
+
+const difficultyPairs={
+easy:[[1,7],[1,9],[2,8],[2,10],[3,9],[3,10],[1,8],[2,9]],
+medium:[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9],[7,10],[1,5],[2,6],[3,7]],
+hard:[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]],
+subtle:[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10]]
+};
+
+function generateNotes(){
+const pairs=difficultyPairs[gameSettings.difficulty];
+const pair=pairs[randomInt(0,pairs.length-1)];
+return Math.random()<.5
+?{villageNote:pair[0],undercoverNote:pair[1]}
+:{villageNote:pair[1],undercoverNote:pair[0]};
+}
+
+function generateQuestion(){
+currentQuestion=null;
+if(gameSettings.difficulty!=="hard"||!gameSettings.selectedThemes.length)return;
+const theme=gameSettings.selectedThemes[randomInt(0,gameSettings.selectedThemes.length-1)];
+const pool=themes[theme];
+currentQuestion={theme,question:pool[randomInt(0,pool.length-1)]};
+}
+
+function generateRoles(){
+const notes=generateNotes();
+players.forEach(p=>{
+p.role="civil";
+p.note=notes.villageNote;
+p.alive=true;
+});
+shuffle(players.map((_,i)=>i)).slice(0,gameSettings.undercoverCount).forEach(i=>{
+players[i].role="undercover";
+players[i].note=notes.undercoverNote;
+});
+generateQuestion();
+}
+
+function startGame(){
+const count=Number(document.getElementById("playerCount").value);
+const under=Number(document.getElementById("undercoverCount").value);
+if(under>=count){alert("Il faut au moins un joueur non-Undercover.");return;}
+
+const difficulty=getDifficulty();
+const selectedThemes=getSelectedThemes();
+
+if(difficulty==="hard"&&!selectedThemes.length){
+alert("Choisis au moins une thématique.");
+return;
+}
+
+players=[];
+for(let i=0;i<count;i++){
+const name=document.getElementById("playerName"+i).value.trim()||`Joueur ${i+1}`;
+players.push({name,alive:true,role:"civil",note:null});
+}
+
+gameSettings={
+playerCount:count,
+undercoverCount:under,
+discussionTime:Number(document.getElementById("discussionTime").value),
+difficulty,
+selectedThemes
+};
+
+generateRoles();
+currentPrivateIndex=0;
+currentVoterIndex=0;
+showPassScreen();
+}
+
+function showPassScreen(){
+document.getElementById("passPlayerName").textContent=players[currentPrivateIndex].name;
+showScreen("passScreen");
+}
+
+function showSecretCard(){
+const p=players[currentPrivateIndex];
+document.getElementById("secretPlayerName").textContent=p.name;
+const el=document.getElementById("secretNumber");
+el.textContent=p.note;
+el.classList.add("hidden-secret");
+document.getElementById("revealButton").style.display="block";
+document.getElementById("hideButton").style.display="none";
+document.getElementById("nextPrivateButton").style.display="none";
+showScreen("secretScreen");
+}
+
+function revealSecret(){
+document.getElementById("secretNumber").classList.remove("hidden-secret");
+document.getElementById("revealButton").style.display="none";
+document.getElementById("hideButton").style.display="block";
+document.getElementById("nextPrivateButton").style.display="block";
+}
+
+function hideSecret(){
+document.getElementById("secretNumber").classList.add("hidden-secret");
+document.getElementById("revealButton").style.display="block";
+document.getElementById("hideButton").style.display="none";
+}
+
+function nextPrivatePlayer(){
+currentPrivateIndex++;
+if(currentPrivateIndex>=players.length){
+showScreen("discussionStartScreen");
+return;
+}
+showPassScreen();
+}
+
+function startDiscussion(){
+clearInterval(discussionInterval);
+remainingSeconds=gameSettings.discussionTime*60;
+
+const card=document.getElementById("roundQuestion");
+if(currentQuestion){
+card.style.display="block";
+document.getElementById("questionTheme").textContent="🎲 "+currentQuestion.theme;
+document.getElementById("questionText").textContent=currentQuestion.question;
+}else{
+card.style.display="none";
+}
+
+updateTimer();
+showScreen("discussionScreen");
+
+discussionInterval=setInterval(()=>{
+remainingSeconds--;
+updateTimer();
+if(remainingSeconds<=0){
+clearInterval(discussionInterval);
+remainingSeconds=0;
+updateTimer();
+startVoting();
+}
+},1000);
+}
+
+function updateTimer(){
+const m=Math.floor(remainingSeconds/60);
+const s=remainingSeconds%60;
+const t=document.getElementById("timer");
+t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+t.classList.remove("warning","danger");
+if(remainingSeconds<=30)t.classList.add("warning");
+if(remainingSeconds<=10){
+t.classList.remove("warning");
+t.classList.add("danger");
+}
+}
+
+function startVoting(){
+clearInterval(discussionInterval);
+currentVoterIndex=0;
+selectedVoteIndex=null;
+showVoteScreen();
+}
+
 function getAlivePlayers(){return players.filter(p=>p.alive)}
-function showVoteScreen(){const alive=getAlivePlayers();if(alive.length<=1){checkWinner();return}while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++;if(currentVoterIndex>=players.length){currentVoterIndex=0;while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++}const voter=players[currentVoterIndex];document.getElementById("voteSubtitle").textContent=`${voter.name}, choisis quelqu'un à éliminer.`;selectedVoteIndex=null;const list=document.getElementById("voteList");list.innerHTML="";alive.forEach(target=>{if(target===voter)return;const idx=players.indexOf(target),b=document.createElement("button");b.className="vote-button";b.dataset.playerIndex=idx;b.innerHTML=`<span>👤 ${escapeHTML(target.name)}</span><span class="vote-number">Voter</span>`;b.onclick=()=>selectVote(idx);list.appendChild(b)});const confirm=document.getElementById("confirmVoteButton");confirm.disabled=true;confirm.style.opacity=".5";showScreen("voteScreen")}
-function selectVote(idx){selectedVoteIndex=idx;document.querySelectorAll(".vote-button").forEach(b=>b.classList.toggle("selected",+b.dataset.playerIndex===idx));const c=document.getElementById("confirmVoteButton");c.disabled=false;c.style.opacity="1"}
-function confirmVote(){if(selectedVoteIndex===null)return;const target=players[selectedVoteIndex];if(!target||!target.alive)return;target.alive=false;currentVoterIndex++;while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++;if(currentVoterIndex>=players.length){checkWinner();return}showVoteScreen()}
-function checkWinner(){const alive=getAlivePlayers(),u=alive.filter(p=>p.role==="undercover").length,c=alive.filter(p=>p.role==="civil").length;if(u===0){showResult("civil");return}if(u>=c){showResult("undercover");return}currentVoterIndex=0;showVoteScreen()}
-function showResult(winner){document.getElementById("resultIcon").textContent=winner==="civil"?"🎉":"🕵️";document.getElementById("resultTitle").textContent=winner==="civil"?"Les villageois gagnent !":"Les Undercover gagnent !";document.getElementById("resultSubtitle").textContent=winner==="civil"?"Tous les Undercover ont été éliminés.":"Les Undercover sont encore assez nombreux pour prendre le dessus.";const box=document.getElementById("playersResult");box.innerHTML="";players.forEach(p=>{const row=document.createElement("div");row.className="result-player";row.innerHTML=`<span class="${p.alive?"alive":"dead"}">${escapeHTML(p.name)}</span><span>${p.role==="undercover"?"🕵️ Undercover":"👤 Villageois"} — note ${p.note}</span>`;box.appendChild(row)});showScreen("resultScreen")}
-function nextRound(){players.forEach(p=>{p.alive=true;p.role="civil";p.note=null});generateRoles();currentPrivateIndex=0;currentVoterIndex=0;selectedVoteIndex=null;showPassScreen()}
+
+function showVoteScreen(){
+const alive=getAlivePlayers();
+if(alive.length<=1){checkWinner();return;}
+
+while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++;
+if(currentVoterIndex>=players.length){
+currentVoterIndex=0;
+while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++;
+}
+
+const voter=players[currentVoterIndex];
+document.getElementById("voteSubtitle").textContent=`${voter.name}, choisis quelqu'un à éliminer.`;
+
+selectedVoteIndex=null;
+const list=document.getElementById("voteList");
+list.innerHTML="";
+
+alive.forEach(target=>{
+if(target===voter)return;
+const idx=players.indexOf(target);
+const b=document.createElement("button");
+b.className="vote-button";
+b.dataset.playerIndex=idx;
+b.textContent="👤 "+target.name;
+b.onclick=()=>selectVote(idx);
+list.appendChild(b);
+});
+
+const confirm=document.getElementById("confirmVoteButton");
+confirm.disabled=true;
+showScreen("voteScreen");
+}
+
+function selectVote(idx){
+selectedVoteIndex=idx;
+document.querySelectorAll(".vote-button").forEach(b=>b.classList.toggle("selected",Number(b.dataset.playerIndex)===idx));
+document.getElementById("confirmVoteButton").disabled=false;
+}
+
+function confirmVote(){
+if(selectedVoteIndex===null)return;
+const target=players[selectedVoteIndex];
+if(!target||!target.alive)return;
+target.alive=false;
+currentVoterIndex++;
+while(currentVoterIndex<players.length&&!players[currentVoterIndex].alive)currentVoterIndex++;
+if(currentVoterIndex>=players.length){checkWinner();return;}
+showVoteScreen();
+}
+
+function checkWinner(){
+const alive=getAlivePlayers();
+const u=alive.filter(p=>p.role==="undercover").length;
+const c=alive.filter(p=>p.role==="civil").length;
+if(u===0){showResult("civil");return;}
+if(u>=c){showResult("undercover");return;}
+currentVoterIndex=0;
+showVoteScreen();
+}
+
+function showResult(winner){
+document.getElementById("resultIcon").textContent=winner==="civil"?"🎉":"🕵️";
+document.getElementById("resultTitle").textContent=winner==="civil"?"Les villageois gagnent !":"Les Undercover gagnent !";
+document.getElementById("resultSubtitle").textContent=winner==="civil"?"Tous les Undercover ont été éliminés.":"Les Undercover sont encore assez nombreux.";
+const box=document.getElementById("playersResult");
+box.innerHTML="";
+players.forEach(p=>{
+const row=document.createElement("div");
+row.className="result-player";
+row.innerHTML=`<span class="${p.alive?"alive":"dead"}">${escapeHTML(p.name)}</span><span>${p.role==="undercover"?"🕵️ Undercover":"👤 Villageois"} — note ${p.note}</span>`;
+box.appendChild(row);
+});
+showScreen("resultScreen");
+}
+
+function nextRound(){
+players.forEach(p=>{p.alive=true;p.role="civil";p.note=null});
+generateRoles();
+currentPrivateIndex=0;
+currentVoterIndex=0;
+selectedVoteIndex=null;
+showPassScreen();
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+updatePlayerInputs();
+buildThemeChoices();
+
+document.querySelectorAll('input[name="difficulty"]').forEach(input=>{
+input.addEventListener("change",toggleThemes);
+});
+
+toggleThemes();
+});
+
 window.addEventListener("beforeunload",()=>clearInterval(discussionInterval));
 </script>
 </body>
